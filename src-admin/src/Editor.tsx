@@ -391,7 +391,7 @@ export default function Editor(props: {
                             onEdgeClick={onEdgeClick}
                             onPaneClick={onPaneClick}
                             nodeTypes={nodeTypes}
-                            colorMode={props.themeType === 'light' ? 'light' : 'dark'}
+                            className={props.themeType === 'light' ? 'light' : 'dark'}
                             fitView
                             panOnScroll={false}
                             zoomOnPinch
