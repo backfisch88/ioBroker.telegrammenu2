@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Formato data nei segnaposto {{...}}. Esempio: DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Vuoto = solo titolo. Segnaposto: {{datapoint.id}}, con calcolo: {{datapoint.id / 60}}.",
   "menuPanel.scriptHint": "Basta il nome breve, es. mioScript. Lo script risponde con {text: ...}.",
-  "menuPanel.httpBodyHint": "Inviato così com'è. {{datapoint.id}} viene sostituito dal valore attuale."
+  "menuPanel.httpBodyHint": "Inviato così com'è. {{datapoint.id}} viene sostituito dal valore attuale.",
+  "menuPanel.commandLabel": "Comando",
+  "menuPanel.commandPlaceholder": "automatico",
+  "menuPanel.commandHint": "Facoltativo, creato automaticamente dal titolo quando è impostato uno script."
 }

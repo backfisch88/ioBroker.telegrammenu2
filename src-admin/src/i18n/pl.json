@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Format daty w symbolach zastępczych {{...}}. Przykład: DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Puste = tylko tytuł. Symbole: {{datapoint.id}}, z obliczeniem: {{datapoint.id / 60}}.",
   "menuPanel.scriptHint": "Wystarczy krótka nazwa, np. mojSkrypt. Skrypt odpowiada {text: ...}.",
-  "menuPanel.httpBodyHint": "Wysyłane bez zmian. {{datapoint.id}} jest zastępowane bieżącą wartością."
+  "menuPanel.httpBodyHint": "Wysyłane bez zmian. {{datapoint.id}} jest zastępowane bieżącą wartością.",
+  "menuPanel.commandLabel": "Polecenie",
+  "menuPanel.commandPlaceholder": "automatycznie",
+  "menuPanel.commandHint": "Opcjonalne, tworzone automatycznie z tytułu, gdy ustawiono skrypt."
 }

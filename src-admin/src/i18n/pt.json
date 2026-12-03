@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Formato de data nos marcadores {{...}}. Exemplo: DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Vazio = só o título. Marcadores: {{datapoint.id}}, com cálculo: {{datapoint.id / 60}}.",
   "menuPanel.scriptHint": "Basta o nome curto, p. ex. meuScript. O script responde com {text: ...}.",
-  "menuPanel.httpBodyHint": "Enviado tal como está. {{datapoint.id}} é substituído pelo valor atual."
+  "menuPanel.httpBodyHint": "Enviado tal como está. {{datapoint.id}} é substituído pelo valor atual.",
+  "menuPanel.commandLabel": "Comando",
+  "menuPanel.commandPlaceholder": "automático",
+  "menuPanel.commandHint": "Opcional, criado automaticamente a partir do título quando há um script."
 }

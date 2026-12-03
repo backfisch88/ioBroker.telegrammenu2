@@ -20,6 +20,8 @@ interface NodePanelProps {
     onDuplicate: () => void;
     onDuplicateWithChildren: () => void;
     api: MenuApi;
+    /** Permissions already used in the graph, offered as suggestions */
+    knownPerms?: string[];
 }
 
 export function NodePanel({
@@ -30,6 +32,7 @@ export function NodePanel({
     onDuplicate,
     onDuplicateWithChildren,
     api,
+    knownPerms = [],
 }: NodePanelProps) {
     let typeInfo = NODE_TYPES[node.type!],
         replyTextRef = useRef<HTMLTextAreaElement>(null);
@@ -101,6 +104,14 @@ export function NodePanel({
                     />
                 </div>
             )}
+            <datalist id="tm2-perms">
+                {knownPerms.map(perm => (
+                    <option
+                        key={perm}
+                        value={perm}
+                    />
+                ))}
+            </datalist>
             <label className="field-label">{t('menuPanel.titleLabel')}</label>
             <input
                 value={node.data.title || ''}
@@ -375,6 +386,7 @@ export function NodePanel({
                         value={node.data.perm || ''}
                         onChange={event => onChange('perm', event.target.value)}
                         placeholder={t('tab.permExample')}
+                        list="tm2-perms"
                         className="field-input mono"
                     />
                     {(node.data.source || 'users') === 'notifyPrefs' && (
@@ -384,7 +396,7 @@ export function NodePanel({
                             api={api}
                         />
                     )}
-                    {(node.data.source === 'percentRange' || node.data.source === 'numberRange') && (
+                    {node.data.source === 'numberRange' && (
                         <>
                             <label className="field-label">{t('menuPanel.datapointLabel')}</label>
                             <ObjectIdInput
@@ -443,7 +455,7 @@ export function NodePanel({
                             <input
                                 value={node.data.unit || ''}
                                 onChange={event => onChange('unit', event.target.value)}
-                                placeholder={node.data.source === 'percentRange' ? '%' : '\xB0C'}
+                                placeholder="%"
                                 className="field-input mono"
                             />
                             <label className="field-label">{t('menuPanel.buttonsPerRow')}</label>
@@ -454,7 +466,6 @@ export function NodePanel({
                                 placeholder="5"
                                 className="field-input mono"
                             />
-                            <div className="field-hint">{t('menuPanel.percentHintVariant')}</div>
                             <label
                                 className="field-label"
                                 style={{
@@ -523,6 +534,7 @@ export function NodePanel({
                         value={node.data.perm || ''}
                         onChange={event => onChange('perm', event.target.value)}
                         placeholder={t('tab.permExample')}
+                        list="tm2-perms"
                         className="field-input mono"
                     />
                     {node.type === 'menu' && (
@@ -716,23 +728,35 @@ export function NodePanel({
                                 </>
                             )}
                             {node.type !== 'choice' && (
-                                <>
-                            <label className="field-label">Command</label>
-                            <input
-                                value={node.data.cmd || ''}
-                                onChange={event => onChange('cmd', event.target.value)}
-                                placeholder="TG:BEREICH:AKTION"
-                                className="field-input mono"
-                            />
-                            <label className="field-label">{t('menuPanel.scriptOptional')}</label>
-                            <input
-                                value={node.data.scriptId || ''}
-                                onChange={event => onChange('scriptId', event.target.value)}
-                                placeholder="meinSkript"
-                                className="field-input mono"
-                            />
-                            <div className="field-hint">{t('menuPanel.scriptHint')}</div>
-                                </>
+                                <details
+                                    key={node.id}
+                                    open={!!(node.data.scriptId || node.data.cmd) || undefined}
+                                >
+                                    <summary
+                                        className="field-hint"
+                                        style={{
+                                            cursor: 'pointer',
+                                        }}
+                                    >
+                                        {t('menuPanel.advanced')}
+                                    </summary>
+                                    <label className="field-label">{t('menuPanel.scriptOptional')}</label>
+                                    <input
+                                        value={node.data.scriptId || ''}
+                                        onChange={event => onChange('scriptId', event.target.value)}
+                                        placeholder="meinSkript"
+                                        className="field-input mono"
+                                    />
+                                    <div className="field-hint">{t('menuPanel.scriptHint')}</div>
+                                    <label className="field-label">{t('menuPanel.commandLabel')}</label>
+                                    <input
+                                        value={node.data.cmd || ''}
+                                        onChange={event => onChange('cmd', event.target.value)}
+                                        placeholder={t('menuPanel.commandPlaceholder')}
+                                        className="field-input mono"
+                                    />
+                                    <div className="field-hint">{t('menuPanel.commandHint')}</div>
+                                </details>
                             )}
                             {node.type === 'command' && (
                                 <div

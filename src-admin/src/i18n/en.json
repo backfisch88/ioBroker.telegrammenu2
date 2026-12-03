@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Date format in {{...}} placeholders. Example: DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Empty = title only. Placeholders: {{datapoint.id}}, with math: {{datapoint.id / 60}}.",
   "menuPanel.scriptHint": "Short name is enough, e.g. myScript. The script answers with {text: ...}.",
-  "menuPanel.httpBodyHint": "Sent as-is. {{datapoint.id}} is replaced by the current value."
+  "menuPanel.httpBodyHint": "Sent as-is. {{datapoint.id}} is replaced by the current value.",
+  "menuPanel.commandLabel": "Command",
+  "menuPanel.commandPlaceholder": "automatic",
+  "menuPanel.commandHint": "Optional, created automatically from the title when a script is set."
 }

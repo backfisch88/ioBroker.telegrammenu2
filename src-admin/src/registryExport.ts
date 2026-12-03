@@ -73,6 +73,30 @@ export function withMenuKeys(nodes: EditorNode[]): EditorNode[] {
     return changed ? result : nodes;
 }
 
+/**
+ * Gives every script button without a command one, made from its title (TG:TITLE, unique).
+ * Existing commands are never touched.
+ */
+export function withButtonCommands(nodes: EditorNode[]): EditorNode[] {
+    const isButton = (node: EditorNode): boolean => !isMenu(node) && node.type !== 'nav' && node.type !== 'choice';
+    const taken = new Set(nodes.filter(node => isButton(node) && node.data.cmd).map(node => node.data.cmd));
+    let changed = false;
+    const result = nodes.map(node => {
+        if (!isButton(node) || node.data.cmd || !node.data.scriptId) {
+            return node;
+        }
+        const base = `TG:${slugOf(node.data.title || '').toUpperCase()}`;
+        let cmd = base;
+        for (let i = 2; taken.has(cmd); i++) {
+            cmd = `${base}_${i}`;
+        }
+        taken.add(cmd);
+        changed = true;
+        return { ...node, data: { ...node.data, cmd } };
+    });
+    return changed ? result : nodes;
+}
+
 /** One button of a menu, made from the node the menu points to */
 function buttonOf(node: EditorNode): Record<string, any> {
     const data = node.data;
@@ -176,7 +200,7 @@ export function buildRegistry(nodes: EditorNode[], edges: EditorEdge[]): Registr
         const key = data.menuKey || node.id;
 
         if (node.type === 'auto') {
-            const isRange = data.source === 'percentRange' || data.source === 'numberRange';
+            const isRange = data.source === 'numberRange';
             registry[key] = {
                 ...menu,
                 source: data.source || 'users',

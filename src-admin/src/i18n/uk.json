@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Формат дати в плейсхолдерах {{...}}. Приклад: DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Порожньо = лише заголовок. Плейсхолдери: {{datapoint.id}}, з обчисленням: {{datapoint.id / 60}}.",
   "menuPanel.scriptHint": "Достатньо короткої назви, наприклад myScript. Скрипт відповідає {text: ...}.",
-  "menuPanel.httpBodyHint": "Надсилається як є. {{datapoint.id}} замінюється поточним значенням."
+  "menuPanel.httpBodyHint": "Надсилається як є. {{datapoint.id}} замінюється поточним значенням.",
+  "menuPanel.commandLabel": "Команда",
+  "menuPanel.commandPlaceholder": "автоматично",
+  "menuPanel.commandHint": "Необов'язково, створюється автоматично з назви, якщо задано скрипт."
 }

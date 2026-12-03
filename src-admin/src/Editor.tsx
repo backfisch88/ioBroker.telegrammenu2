@@ -5,11 +5,12 @@ import {
     Controls,
     MiniMap,
     ReactFlow,
+    type ReactFlowInstance,
     useEdgesState,
     useNodesState,
 } from '@xyflow/react';
 import { CircleCheck, CloudUpload, Download, Plus, Trash2, TriangleAlert, X } from 'lucide-react';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { AdminConnection, IobTheme } from '@iobroker/gui-components';
 
@@ -19,7 +20,7 @@ import { EditorContext } from './editorContext';
 import { t } from './i18n';
 import { NodePanel } from './NodePanel';
 import { NODE_TYPES, nodeTypes } from './nodes';
-import { buildRegistry, withMenuKeys } from './registryExport';
+import { buildRegistry, withButtonCommands, withMenuKeys } from './registryExport';
 import { areaToFields, buildGraph, type EditorEdge, type EditorNode, type NodeData } from './registryGraph';
 import { saveToAdapter } from './saveToAdapter';
 
@@ -159,7 +160,7 @@ export default function Editor(props: {
         setStatus({ kind: 'saving', text: t('tab.saving') });
         try {
             // menus without a key get one from their title now and keep it from here on
-            const keyed = withMenuKeys(nodes);
+            const keyed = withButtonCommands(withMenuKeys(nodes));
             if (keyed !== nodes) {
                 setNodes(keyed);
             }
@@ -184,8 +185,21 @@ export default function Editor(props: {
     };
 
     const onConnect = useCallback(
-        (connection: Connection) => setEdges(current => addEdge({ ...connection, style: EDGE_STYLE }, current)),
-        [setEdges],
+        (connection: Connection) => {
+            setEdges(current => addEdge({ ...connection, style: EDGE_STYLE }, current));
+            // The target inherits the permission of the node it hangs on, if it has none yet
+            setNodes(current => {
+                const perm = current.find(node => node.id === connection.source)?.data.perm;
+                return perm
+                    ? current.map(node =>
+                          node.id === connection.target && node.type !== 'nav' && !node.data.perm
+                              ? { ...node, data: { ...node.data, perm } }
+                              : node,
+                      )
+                    : current;
+            });
+        },
+        [setEdges, setNodes],
     );
     const onNodeClick = useCallback((_event: React.MouseEvent, node: EditorNode) => {
         setSelectedId(node.id);
@@ -215,6 +229,22 @@ export default function Editor(props: {
         );
     };
 
+    const flowRef = useRef<ReactFlowInstance<EditorNode, EditorEdge> | null>(null);
+    const canvasRef = useRef<HTMLDivElement | null>(null);
+
+    /** Center of the visible canvas in flow coordinates, slightly shifted so stacked nodes stay visible */
+    const viewCenter = (offset: number): { x: number; y: number } | null => {
+        const box = canvasRef.current?.getBoundingClientRect();
+        if (!box || !flowRef.current) {
+            return null;
+        }
+        const point = flowRef.current.screenToFlowPosition({
+            x: box.left + box.width / 2,
+            y: box.top + box.height / 2,
+        });
+        return { x: point.x - 80 + offset, y: point.y - 20 + offset };
+    };
+
     const addNode = (type: string): void => {
         const id = newId('n');
         setNodes(current => {
@@ -232,7 +262,10 @@ export default function Editor(props: {
                 {
                     id,
                     type,
-                    position: { x: 60 + ((current.length * 35) % 400), y: 40 + ((current.length * 28) % 200) },
+                    position: viewCenter((current.length % 6) * 24) || {
+                        x: 60 + ((current.length * 35) % 400),
+                        y: 40 + ((current.length * 28) % 200),
+                    },
                     data,
                 },
             ];
@@ -302,7 +335,10 @@ export default function Editor(props: {
         setPanelOpen(true);
     };
 
-    const registryJson = (): string => JSON.stringify(buildRegistry(withMenuKeys(nodes), edges), null, 2);
+    const knownPerms = [...new Set(['admin', ...nodes.map(node => node.data.perm).filter(Boolean)])].sort();
+
+    const registryJson = (): string =>
+        JSON.stringify(buildRegistry(withButtonCommands(withMenuKeys(nodes)), edges), null, 2);
 
     const downloadRegistry = (): void => {
         const blob = new Blob([registryJson()], { type: 'application/json' });
@@ -381,8 +417,14 @@ export default function Editor(props: {
                     </div>
                 )}
                 <div style={{ flex: 1, display: 'flex', minHeight: 0, position: 'relative' }}>
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    <div
+                        ref={canvasRef}
+                        style={{ flex: 1, minWidth: 0 }}
+                    >
                         <ReactFlow
+                            onInit={instance => {
+                                flowRef.current = instance;
+                            }}
                             nodes={nodes}
                             edges={edges.map(edge =>
                                 edge.id === selectedEdgeId
@@ -432,6 +474,7 @@ export default function Editor(props: {
                                 onDuplicate={duplicateNode}
                                 onDuplicateWithChildren={duplicateWithChildren}
                                 api={api}
+                                knownPerms={knownPerms}
                             />
                         ) : selectedEdgeId ? (
                             <div>

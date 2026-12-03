@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Datumsformat in {{...}}-Platzhaltern. Beispiel: DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Leer = nur Titel. Platzhalter: {{datenpunkt.id}}, mit Rechnen: {{datenpunkt.id / 60}}.",
   "menuPanel.scriptHint": "Kurzname reicht, z. B. meinSkript. Das Skript antwortet mit {text: ...}.",
-  "menuPanel.httpBodyHint": "Wird 1:1 gesendet. {{datenpunkt.id}} wird durch den aktuellen Wert ersetzt."
+  "menuPanel.httpBodyHint": "Wird 1:1 gesendet. {{datenpunkt.id}} wird durch den aktuellen Wert ersetzt.",
+  "menuPanel.commandLabel": "Befehl",
+  "menuPanel.commandPlaceholder": "automatisch",
+  "menuPanel.commandHint": "Optional, wird bei gesetztem Skript automatisch aus dem Titel erzeugt."
 }

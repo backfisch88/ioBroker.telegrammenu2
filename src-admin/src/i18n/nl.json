@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Datumnotatie in {{...}}-plaatshouders. Voorbeeld: DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Leeg = alleen titel. Plaatshouders: {{datapoint.id}}, met rekenen: {{datapoint.id / 60}}.",
   "menuPanel.scriptHint": "Korte naam volstaat, bijv. mijnScript. Het script antwoordt met {text: ...}.",
-  "menuPanel.httpBodyHint": "Wordt ongewijzigd verstuurd. {{datapoint.id}} wordt vervangen door de huidige waarde."
+  "menuPanel.httpBodyHint": "Wordt ongewijzigd verstuurd. {{datapoint.id}} wordt vervangen door de huidige waarde.",
+  "menuPanel.commandLabel": "Commando",
+  "menuPanel.commandPlaceholder": "automatisch",
+  "menuPanel.commandHint": "Optioneel, wordt automatisch uit de titel gemaakt als er een script is ingesteld."
 }

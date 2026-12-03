@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "Format de date dans les espaces réservés {{...}}. Exemple : DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "Vide = titre seul. Espaces réservés : {{datapoint.id}}, avec calcul : {{datapoint.id / 60}}.",
   "menuPanel.scriptHint": "Le nom court suffit, p. ex. monScript. Le script répond avec {text: ...}.",
-  "menuPanel.httpBodyHint": "Envoyé tel quel. {{datapoint.id}} est remplacé par la valeur actuelle."
+  "menuPanel.httpBodyHint": "Envoyé tel quel. {{datapoint.id}} est remplacé par la valeur actuelle.",
+  "menuPanel.commandLabel": "Commande",
+  "menuPanel.commandPlaceholder": "automatique",
+  "menuPanel.commandHint": "Facultatif, créé automatiquement à partir du titre lorsqu'un script est défini."
 }

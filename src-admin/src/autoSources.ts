@@ -18,14 +18,6 @@ export const AUTO_SOURCES: Record<string, { label: string; hint: string }> = {
             return t('autoMenu.notifyHint');
         },
     },
-    percentRange: {
-        get label(): string {
-            return t('autoMenu.percentRangeLabel');
-        },
-        get hint(): string {
-            return t('menuPanel.percentHint');
-        },
-    },
     numberRange: {
         get label(): string {
             return t('autoMenu.numberRangeLabel');

@@ -162,5 +162,8 @@
   "menuPanel.dateHint": "{{...}} 占位符中的日期格式。示例:DD.MM.YYYY HH:mm",
   "menuPanel.replyTextHint": "留空 = 仅标题。占位符:{{datapoint.id}},可计算:{{datapoint.id / 60}}。",
   "menuPanel.scriptHint": "简短名称即可,例如 myScript。脚本以 {text: ...} 回复。",
-  "menuPanel.httpBodyHint": "按原样发送。{{datapoint.id}} 会被替换为当前值。"
+  "menuPanel.httpBodyHint": "按原样发送。{{datapoint.id}} 会被替换为当前值。",
+  "menuPanel.commandLabel": "命令",
+  "menuPanel.commandPlaceholder": "自动",
+  "menuPanel.commandHint": "可选,设置脚本后根据标题自动生成。"
 }

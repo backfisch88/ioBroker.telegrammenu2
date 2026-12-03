@@ -112,6 +112,7 @@ export function buildGraph(
         const nodeId = `m_${key}`;
         nodeIdOf[key] = nodeId;
         const { emoji, text } = splitTitle(menu.title);
+        const isPercent = menu.source === 'percentRange';
         const saved = layout[key];
         nodes.push({
             id: nodeId,
@@ -122,7 +123,7 @@ export function buildGraph(
                 title: text,
                 menuKey: key,
                 perm: menu.perm || '',
-                source: menu.source,
+                source: menu.source === 'percentRange' ? 'numberRange' : menu.source,
                 emojiMode: menu.icon ? 'dynamic' : undefined,
                 statusDatapoint: menu.icon?.datapoint,
                 statusRules: menu.icon?.rules,
@@ -142,11 +143,12 @@ export function buildGraph(
                 dateTimeFormat: menu.dateTimeFormat || '',
                 buttonsPerRow: menu.buttonsPerRow || '',
                 datapoint: menu.datapoint || '',
-                min: menu.min === undefined ? '' : menu.min,
-                max: menu.max === undefined ? '' : menu.max,
-                step: menu.step === undefined ? '' : menu.step,
-                unit: menu.unit || '',
-                rowLength: menu.rowLength === undefined ? '' : menu.rowLength,
+                // The old percent menu is a number range with these values
+                min: menu.min === undefined ? (isPercent ? 0 : '') : menu.min,
+                max: menu.max === undefined ? (isPercent ? 100 : '') : menu.max,
+                step: menu.step === undefined ? (isPercent ? 10 : '') : menu.step,
+                unit: menu.unit || (isPercent ? '%' : ''),
+                rowLength: menu.rowLength === undefined ? (isPercent ? 5 : '') : menu.rowLength,
                 confirmMessage: menu.confirmMessage || '',
                 triggerDatapoint: menu.trigger?.datapoint || '',
                 triggerValue: menu.trigger?.value || '',
