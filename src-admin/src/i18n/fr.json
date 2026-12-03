@@ -167,5 +167,13 @@
   "tab.unit": "Unité",
   "tab.method": "Méthode",
   "tab.placeholderBtn": "Espace réservé",
-  "tab.pickObject": "Choisir un objet"
+  "tab.pickObject": "Choisir un objet",
+  "autoMenu.optionsListLabel": "Liste d'options",
+  "menuPanel.optionsListHint": "Un bouton par entrée d'une liste JSON (p. ex. [\"Normal\",\"Extra\"]) - la liste s'agrandit automatiquement. Un appui écrit l'entrée dans le datapoint cible.",
+  "menuPanel.listDatapoint": "Datapoint de la liste (JSON)",
+  "menuPanel.listDatapointHint": "Vide = utiliser les states du datapoint cible (common.states). Sinon un datapoint avec un tableau JSON [\"Normal\",\"Extra\"] ou un objet {\"0\":\"Normal\"}.",
+  "menuPanel.writeMode": "Écrire",
+  "menuPanel.writeModeText": "Texte du bouton",
+  "menuPanel.writeModeIndex": "Index (position / clé)",
+  "menuPanel.optionsTarget": "Datapoint cible"
 }

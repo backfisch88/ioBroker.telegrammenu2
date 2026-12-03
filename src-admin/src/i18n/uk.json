@@ -167,5 +167,13 @@
   "tab.unit": "Одиниця",
   "tab.method": "Метод",
   "tab.placeholderBtn": "Заповнювач",
-  "tab.pickObject": "Вибрати об'єкт"
+  "tab.pickObject": "Вибрати об'єкт",
+  "autoMenu.optionsListLabel": "Список варіантів",
+  "menuPanel.optionsListHint": "Одна кнопка на кожен елемент JSON-списку (наприклад [\"Normal\",\"Extra\"]) - список розширюється автоматично. Натискання записує елемент у цільовий датапоінт.",
+  "menuPanel.listDatapoint": "Датапоінт списку (JSON)",
+  "menuPanel.listDatapointHint": "Порожньо = використати states цільового датапоінта (common.states). Інакше датапоінт із JSON-масивом [\"Normal\",\"Extra\"] або об'єктом {\"0\":\"Normal\"}.",
+  "menuPanel.writeMode": "Записувати",
+  "menuPanel.writeModeText": "Текст кнопки",
+  "menuPanel.writeModeIndex": "Індекс (позиція / ключ)",
+  "menuPanel.optionsTarget": "Цільовий датапоінт"
 }

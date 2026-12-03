@@ -167,5 +167,13 @@
   "tab.unit": "Eenheid",
   "tab.method": "Methode",
   "tab.placeholderBtn": "Tijdelijke aanduiding",
-  "tab.pickObject": "Object kiezen"
+  "tab.pickObject": "Object kiezen",
+  "autoMenu.optionsListLabel": "Optielijst",
+  "menuPanel.optionsListHint": "Eén knop per item van een JSON-lijst (bijv. [\"Normal\",\"Extra\"]) - de lijst groeit automatisch mee. Een tik schrijft het item naar het doeldatapunt.",
+  "menuPanel.listDatapoint": "Lijst-datapunt (JSON)",
+  "menuPanel.listDatapointHint": "Leeg = de states van het doeldatapunt gebruiken (common.states). Anders een datapunt met JSON-array [\"Normal\",\"Extra\"] of object {\"0\":\"Normal\"}.",
+  "menuPanel.writeMode": "Schrijven",
+  "menuPanel.writeModeText": "Tekst van de knop",
+  "menuPanel.writeModeIndex": "Index (positie / sleutel)",
+  "menuPanel.optionsTarget": "Doeldatapunt"
 }

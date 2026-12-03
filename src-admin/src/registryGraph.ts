@@ -142,6 +142,8 @@ export function buildGraph(
                 dateTimeFormat: menu.dateTimeFormat || '',
                 buttonsPerRow: menu.buttonsPerRow || '',
                 datapoint: menu.datapoint || '',
+                listDatapoint: menu.listDatapoint || '',
+                writeMode: menu.writeMode || '',
                 min: menu.min === undefined ? '' : menu.min,
                 max: menu.max === undefined ? '' : menu.max,
                 step: menu.step === undefined ? '' : menu.step,

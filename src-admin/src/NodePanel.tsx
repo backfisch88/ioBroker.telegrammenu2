@@ -482,6 +482,56 @@ export function NodePanel({
                             <div className="field-hint">{t('menuPanel.confirmValueHint')}</div>
                         </>
                     )}
+                    {node.data.source === 'optionsList' && (
+                        <>
+                            <label className="field-label">{t('menuPanel.listDatapoint')}</label>
+                            <ObjectIdInput
+                                value={node.data.listDatapoint || ''}
+                                onChange={value => onChange('listDatapoint', value)}
+                                placeholder="0_userdata.0.example_list"
+                            />
+                            <div className="field-hint">{t('menuPanel.listDatapointHint')}</div>
+                            <label className="field-label">{t('menuPanel.optionsTarget')}</label>
+                            <ObjectIdInput
+                                value={node.data.datapoint || ''}
+                                onChange={value => onChange('datapoint', value)}
+                                placeholder="0_userdata.0.example_state"
+                            />
+                            <label className="field-label">{t('menuPanel.writeMode')}</label>
+                            <select
+                                value={node.data.writeMode || 'text'}
+                                onChange={event => onChange('writeMode', event.target.value)}
+                                className="field-input"
+                            >
+                                <option value="text">{t('menuPanel.writeModeText')}</option>
+                                <option value="index">{t('menuPanel.writeModeIndex')}</option>
+                            </select>
+                            <label className="field-label">{t('menuPanel.buttonsPerRow')}</label>
+                            <input
+                                type="number"
+                                value={node.data.rowLength ?? ''}
+                                onChange={event => onChange('rowLength', event.target.value)}
+                                placeholder="2"
+                                className="field-input mono"
+                            />
+                            <label
+                                className="field-label"
+                                style={{
+                                    marginTop: 12,
+                                }}
+                            >
+                                {t('menuPanel.confirmAfterValue')}
+                            </label>
+                            <textarea
+                                value={node.data.confirmMessage || ''}
+                                onChange={event => onChange('confirmMessage', event.target.value)}
+                                placeholder={t('menuPanel.confirmMessagePlaceholder')}
+                                className="field-input"
+                                rows={2}
+                            />
+                            <div className="field-hint">{t('menuPanel.confirmValueHint')}</div>
+                        </>
+                    )}
                     <div
                         style={{
                             borderTop: '1px solid var(--line-strong)',

@@ -80,6 +80,9 @@ const fakeAdapter = {
         }
         return out;
     },
+    async getForeignObjectAsync(id) {
+        return store.has(`fobj:${id}`) ? store.get(`fobj:${id}`) : null;
+    },
     async getForeignStateAsync(id) {
         return store.has(`state:${id}`) ? store.get(`state:${id}`) : null;
     },
@@ -515,6 +518,78 @@ async function run() {
     const currentMenuAfterSet = await fakeAdapter.getStateAsync('runtime.currentMenu');
     if (currentMenuAfterSet?.val !== 'main') {
         throw new Error('TG:VALSET: currentMenu wurde nicht auf das Elternmenü ("main") gesetzt!');
+    }
+
+    // --- optionsList: Knöpfe aus JSON-Liste bzw. common.states, schreibt Text oder Index ---
+    store.set('fobj:0_userdata.0.TestProgram', {
+        type: 'state',
+        common: { type: 'string', states: { auto: 'auto', Normal: 'Normal', Extra: 'Extra' } },
+    });
+    await fakeAdapter.setForeignStateAsync('0_userdata.0.TestProgram', { val: 'Normal', ack: true });
+    await fakeAdapter.setForeignStateAsync('0_userdata.0.TestProgramList', { val: '["Normal","Extra"]', ack: true });
+    const optRows = await buildAutoRows(
+        fakeAdapter,
+        { source: 'optionsList', datapoint: '0_userdata.0.TestProgram', listDatapoint: '0_userdata.0.TestProgramList' },
+        '123456',
+        'test_opt_menu',
+    );
+    const optTexts = optRows.flat().map(b => b.text);
+    console.log('--- optionsList (JSON-Datenpunkt) ---', optTexts);
+    if (optTexts.length !== 2 || optTexts[0] !== '✅ Normal' || optTexts[1] !== 'Extra') {
+        throw new Error('optionsList: erwartet ["✅ Normal","Extra"] aus dem JSON-Datenpunkt!');
+    }
+    // Liste wächst -> automatisch mehr Knöpfe
+    await fakeAdapter.setForeignStateAsync('0_userdata.0.TestProgramList', {
+        val: '["Normal","Extra","Eco"]',
+        ack: true,
+    });
+    const optRowsGrown = await buildAutoRows(
+        fakeAdapter,
+        { source: 'optionsList', datapoint: '0_userdata.0.TestProgram', listDatapoint: '0_userdata.0.TestProgramList' },
+        '123456',
+        'test_opt_menu',
+    );
+    if (optRowsGrown.flat().length !== 3) {
+        throw new Error('optionsList: erweiterte Liste hat nicht automatisch einen weiteren Knopf erzeugt!');
+    }
+    // Ohne Listen-Datenpunkt: common.states des Ziel-Datenpunkts
+    const optRowsStates = await buildAutoRows(
+        fakeAdapter,
+        { source: 'optionsList', datapoint: '0_userdata.0.TestProgram' },
+        '123456',
+        'test_opt_menu',
+    );
+    if (optRowsStates.flat().length !== 3) {
+        throw new Error('optionsList: common.states des Ziel-Datenpunkts wurden nicht als Liste benutzt!');
+    }
+    await setMenu(fakeAdapter, 'test_opt_menu', {
+        title: 'Programm',
+        source: 'optionsList',
+        datapoint: '0_userdata.0.TestProgram',
+        listDatapoint: '0_userdata.0.TestProgramList',
+        parent: 'main',
+    });
+    await fakeAdapter.router.dispatchCommand('TG:OPTSET:test_opt_menu|1', '', '123456', '123456');
+    const optState = await fakeAdapter.getForeignStateAsync('0_userdata.0.TestProgram');
+    if (optState?.val !== 'Extra' || optState?.ack !== false) {
+        throw new Error(
+            `optionsList: Text "Extra" nicht (mit ack:false) geschrieben! Ist: ${JSON.stringify(optState)}`,
+        );
+    }
+    // Index-Modus bei Zahl-Datenpunkt
+    store.set('fobj:0_userdata.0.TestProgramNum', { type: 'state', common: { type: 'number' } });
+    await setMenu(fakeAdapter, 'test_opt_menu_idx', {
+        title: 'Programm',
+        source: 'optionsList',
+        datapoint: '0_userdata.0.TestProgramNum',
+        listDatapoint: '0_userdata.0.TestProgramList',
+        writeMode: 'index',
+        parent: 'main',
+    });
+    await fakeAdapter.router.dispatchCommand('TG:OPTSET:test_opt_menu_idx|2', '', '123456', '123456');
+    const optNum = await fakeAdapter.getForeignStateAsync('0_userdata.0.TestProgramNum');
+    if (optNum?.val !== 2) {
+        throw new Error(`optionsList: Index-Modus hat 2 (Zahl) erwartet, ist: ${JSON.stringify(optNum)}`);
     }
 
     // Frei wählbarer Bestätigungstext mit {value}/{unit}-Platzhaltern

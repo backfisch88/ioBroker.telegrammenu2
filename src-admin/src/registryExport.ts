@@ -131,6 +131,15 @@ export function buildRegistry(nodes: EditorNode[], edges: EditorEdge[]): Registr
             registry[key] = {
                 ...menu,
                 source: data.source || 'users',
+                ...(data.source === 'optionsList'
+                    ? {
+                          datapoint: data.datapoint || undefined,
+                          listDatapoint: data.listDatapoint || undefined,
+                          writeMode: data.writeMode === 'index' ? 'index' : undefined,
+                          rowLength: toNumber(data.rowLength),
+                          confirmMessage: data.confirmMessage || undefined,
+                      }
+                    : {}),
                 ...(isRange
                     ? {
                           datapoint: data.datapoint || undefined,

@@ -167,5 +167,13 @@
   "tab.unit": "Единица",
   "tab.method": "Метод",
   "tab.placeholderBtn": "Плейсхолдер",
-  "tab.pickObject": "Выбрать объект"
+  "tab.pickObject": "Выбрать объект",
+  "autoMenu.optionsListLabel": "Список вариантов",
+  "menuPanel.optionsListHint": "Одна кнопка на каждый элемент JSON-списка (например [\"Normal\",\"Extra\"]) - список расширяется автоматически. Нажатие записывает элемент в целевой датапоинт.",
+  "menuPanel.listDatapoint": "Датапоинт списка (JSON)",
+  "menuPanel.listDatapointHint": "Пусто = использовать states целевого датапоинта (common.states). Иначе датапоинт с JSON-массивом [\"Normal\",\"Extra\"] или объектом {\"0\":\"Normal\"}.",
+  "menuPanel.writeMode": "Записывать",
+  "menuPanel.writeModeText": "Текст кнопки",
+  "menuPanel.writeModeIndex": "Индекс (позиция / ключ)",
+  "menuPanel.optionsTarget": "Целевой датапоинт"
 }

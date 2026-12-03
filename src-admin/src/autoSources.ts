@@ -34,4 +34,12 @@ export const AUTO_SOURCES: Record<string, { label: string; hint: string }> = {
             return t('menuPanel.numberRangeHint');
         },
     },
+    optionsList: {
+        get label(): string {
+            return t('autoMenu.optionsListLabel');
+        },
+        get hint(): string {
+            return t('menuPanel.optionsListHint');
+        },
+    },
 };

@@ -167,5 +167,13 @@
   "tab.unit": "Unità",
   "tab.method": "Metodo",
   "tab.placeholderBtn": "Segnaposto",
-  "tab.pickObject": "Seleziona oggetto"
+  "tab.pickObject": "Seleziona oggetto",
+  "autoMenu.optionsListLabel": "Elenco opzioni",
+  "menuPanel.optionsListHint": "Un pulsante per ogni voce di un elenco JSON (es. [\"Normal\",\"Extra\"]) - l'elenco cresce automaticamente. Un tocco scrive la voce nel datapoint di destinazione.",
+  "menuPanel.listDatapoint": "Datapoint dell'elenco (JSON)",
+  "menuPanel.listDatapointHint": "Vuoto = usare gli states del datapoint di destinazione (common.states). Altrimenti un datapoint con array JSON [\"Normal\",\"Extra\"] o oggetto {\"0\":\"Normal\"}.",
+  "menuPanel.writeMode": "Scrivere",
+  "menuPanel.writeModeText": "Testo del pulsante",
+  "menuPanel.writeModeIndex": "Indice (posizione / chiave)",
+  "menuPanel.optionsTarget": "Datapoint di destinazione"
 }

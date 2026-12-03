@@ -167,5 +167,13 @@
   "tab.unit": "Unit",
   "tab.method": "Method",
   "tab.placeholderBtn": "Placeholder",
-  "tab.pickObject": "Select datapoint"
+  "tab.pickObject": "Select datapoint",
+  "autoMenu.optionsListLabel": "Options list",
+  "menuPanel.optionsListHint": "One button per entry of a JSON list (e.g. [\"Normal\",\"Extra\"]) - the list grows automatically. A tap writes the entry to the target datapoint.",
+  "menuPanel.listDatapoint": "List datapoint (JSON)",
+  "menuPanel.listDatapointHint": "Empty = use the states of the target datapoint (common.states). Otherwise a datapoint with a JSON array like [\"Normal\",\"Extra\"] or an object like {\"0\":\"Normal\"}.",
+  "menuPanel.writeMode": "Write",
+  "menuPanel.writeModeText": "Text of the button",
+  "menuPanel.writeModeIndex": "Index (position / key)",
+  "menuPanel.optionsTarget": "Target datapoint"
 }

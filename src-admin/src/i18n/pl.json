@@ -167,5 +167,13 @@
   "tab.unit": "Jednostka",
   "tab.method": "Metoda",
   "tab.placeholderBtn": "Symbol zastępczy",
-  "tab.pickObject": "Wybierz obiekt"
+  "tab.pickObject": "Wybierz obiekt",
+  "autoMenu.optionsListLabel": "Lista opcji",
+  "menuPanel.optionsListHint": "Jeden przycisk na pozycję listy JSON (np. [\"Normal\",\"Extra\"]) - lista rośnie automatycznie. Dotknięcie zapisuje pozycję w docelowym datapoincie.",
+  "menuPanel.listDatapoint": "Datapoint listy (JSON)",
+  "menuPanel.listDatapointHint": "Puste = użyj states docelowego datapointu (common.states). W przeciwnym razie datapoint z tablicą JSON [\"Normal\",\"Extra\"] lub obiektem {\"0\":\"Normal\"}.",
+  "menuPanel.writeMode": "Zapisz",
+  "menuPanel.writeModeText": "Tekst przycisku",
+  "menuPanel.writeModeIndex": "Indeks (pozycja / klucz)",
+  "menuPanel.optionsTarget": "Docelowy datapoint"
 }

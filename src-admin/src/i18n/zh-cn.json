@@ -167,5 +167,13 @@
   "tab.unit": "单位",
   "tab.method": "方法",
   "tab.placeholderBtn": "占位符",
-  "tab.pickObject": "选择对象"
+  "tab.pickObject": "选择对象",
+  "autoMenu.optionsListLabel": "选项列表",
+  "menuPanel.optionsListHint": "JSON 列表(如 [\"Normal\",\"Extra\"])的每个条目对应一个按钮,列表增加时按钮自动增加。点击后将该条目写入目标数据点。",
+  "menuPanel.listDatapoint": "列表数据点(JSON)",
+  "menuPanel.listDatapointHint": "留空 = 使用目标数据点的 states(common.states)。否则使用包含 JSON 数组 [\"Normal\",\"Extra\"] 或对象 {\"0\":\"Normal\"} 的数据点。",
+  "menuPanel.writeMode": "写入",
+  "menuPanel.writeModeText": "按钮文本",
+  "menuPanel.writeModeIndex": "索引(位置 / 键)",
+  "menuPanel.optionsTarget": "目标数据点"
 }
