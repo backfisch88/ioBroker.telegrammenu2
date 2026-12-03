@@ -126,11 +126,7 @@ export function NodePanel({
                             placeholder={t('menuPanel.menuKeyPlaceholder')}
                             className="field-input mono"
                         />
-                        <div className="field-hint">
-                            {t('menuPanel.menuKeyHint1')}
-                            <code>main</code>
-                            {t('menuPanel.menuKeyHint2')}
-                        </div>
+                        <div className="field-hint">{t('menuPanel.menuKeyHint')}</div>
                     </details>
                     {node.data.menuKey === 'main' && (
                         <div
@@ -236,11 +232,7 @@ export function NodePanel({
                                     </div>
                                 </div>
                             )}
-                            <div className="field-hint">
-                                {t('menuPanel.boolHint1')}
-                                {'{{...}}'}
-                                {t('menuPanel.boolHint2')}
-                            </div>
+                            <div className="field-hint">{t('menuPanel.boolHint')}</div>
                             <label
                                 className="toggle-inline"
                                 style={{
@@ -290,11 +282,7 @@ export function NodePanel({
                                     </div>
                                 </div>
                             )}
-                            <div className="field-hint">
-                                {t('menuPanel.dateHint1')}
-                                {'{{...}}'}
-                                {t('menuPanel.dateHint2')}
-                            </div>
+                            <div className="field-hint">{t('menuPanel.dateHint')}</div>
                         </div>
                     )}
                     <label className="field-label">{t('menuPanel.replyText')}</label>
@@ -305,15 +293,7 @@ export function NodePanel({
                         className="field-input mono"
                         rows={4}
                     />
-                    <div className="field-hint">
-                        {t('menuPanel.replyTextHint1')}
-                        {'{{datenpunkt.id}}'}
-                        {t('menuPanel.replyTextHint2')}
-                        {'{{datenpunkt.id / 60}}'}
-                        {t('menuPanel.replyTextHint3')}
-                        {'{{... / 1000 / 60}}'}
-                        {t('menuPanel.replyTextHint4')}
-                    </div>
+                    <div className="field-hint">{t('menuPanel.replyTextHint')}</div>
                     <label className="field-label">{t('menuPanel.orScript')}</label>
                     <div className="field-row">
                         <input
@@ -586,7 +566,7 @@ export function NodePanel({
                                 />
                                 {t('menuPanel.ackOnly')}
                             </label>
-                            <div className="field-hint">{t('menuPanel.eventTriggerHintShort')}</div>
+                            <div className="field-hint">{t('menuPanel.eventTriggerHint')}</div>
                         </div>
                     )}
                     {node.type !== 'menu' && (
@@ -751,18 +731,7 @@ export function NodePanel({
                                 placeholder="meinSkript"
                                 className="field-input mono"
                             />
-                            <div className="field-hint">
-                                {t('menuPanel.scriptHint1')}
-                                <code>script.js.Ordner.name</code>
-                                {t('menuPanel.scriptHint2')}
-                                <code>onMessage('{'{Command}'}', ...)</code>
-                                {t('menuPanel.scriptHint3')}
-                                <code>
-                                    {'onMessage(cmd, (data, callback) => callback('}
-                                    {'{text: ...}'}))
-                                </code>
-                                {t('menuPanel.scriptHint4')}
-                            </div>
+                            <div className="field-hint">{t('menuPanel.scriptHint')}</div>
                                 </>
                             )}
                             {node.type === 'command' && (
@@ -891,14 +860,7 @@ export function NodePanel({
                                     onClose={() => setPickerRange(null)}
                                 />
                             )}
-                            <div className="field-hint">
-                                {t('menuPanel.httpBodyHint1')}
-                                {'{{datapunkt.id}}'}
-                                {t('menuPanel.httpBodyHint2')}
-                                {node.data.emojiMode === 'dynamic' ? t('menuPanel.httpBodyHintStatus') : ''}
-                                {node.data.datapoint ? t('menuPanel.httpBodyHintDatapoint') : ''}
-                                {node.data.scriptId ? t('menuPanel.httpBodyHintScript') : ''}
-                            </div>
+                            <div className="field-hint">{t('menuPanel.httpBodyHint')}</div>
                         </>
                     )}
                     {node.type === 'number' && (
