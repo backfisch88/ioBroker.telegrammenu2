@@ -42,7 +42,7 @@
   "menuPanel.dateFormatTime": "Format (avec l'heure)",
   "menuPanel.dateTranslate": "Formater automatiquement les espaces réservés de date",
   "menuPanel.menuKeyHint1": "Nom technique (pour nextMenu/parent). L'entrée principale doit être exactement ",
-  "menuPanel.menuKeyHint2": ". Vide = l'ID interne est utilisé (non recommandé).",
+  "menuPanel.menuKeyHint2": ". Vide = créé automatiquement à partir du titre à l'enregistrement, puis conservé.",
   "menuPanel.bundlingHint": "S'applique à toutes les zones. Tout SAUF ces types est regroupé en un message. Vide = \"warn,error\" par défaut reste immédiat, le reste est regroupé.",
   "menuPanel.boolHint1": "S'applique globalement à tous les ",
   "menuPanel.boolHint2": "-espaces réservés. Les valeurs booléennes (true/false) affichent ce texte automatiquement.",
@@ -168,12 +168,13 @@
   "tab.method": "Méthode",
   "tab.placeholderBtn": "Espace réservé",
   "tab.pickObject": "Choisir un objet",
-  "autoMenu.optionsListLabel": "Liste d'options",
-  "menuPanel.optionsListHint": "Un bouton par entrée d'une liste JSON (p. ex. [\"Normal\",\"Extra\"]) - la liste s'agrandit automatiquement. Un appui écrit l'entrée dans le datapoint cible.",
+  "menuPanel.optionsListHint": "Ouvre une liste sous forme de boutons - un appui écrit l'entrée dans le datapoint cible.",
   "menuPanel.listDatapoint": "Datapoint de la liste (JSON)",
   "menuPanel.listDatapointHint": "Vide = utiliser les states du datapoint cible (common.states). Sinon un datapoint avec un tableau JSON [\"Normal\",\"Extra\"] ou un objet {\"0\":\"Normal\"}.",
   "menuPanel.writeMode": "Écrire",
   "menuPanel.writeModeText": "Texte du bouton",
   "menuPanel.writeModeIndex": "Index (position / clé)",
-  "menuPanel.optionsTarget": "Datapoint cible"
+  "menuPanel.optionsTarget": "Datapoint cible",
+  "nodeType.choice": "Choix",
+  "menuPanel.advanced": "Avancé"
 }

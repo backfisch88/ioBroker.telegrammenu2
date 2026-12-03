@@ -42,7 +42,7 @@
   "menuPanel.dateFormatTime": "格式（含时间）",
   "menuPanel.dateTranslate": "自动格式化日期占位符",
   "menuPanel.menuKeyHint1": "技术名称（用于 nextMenu/parent）。主入口必须精确命名为 ",
-  "menuPanel.menuKeyHint2": "。留空 = 使用内部 ID（不推荐）。",
+  "menuPanel.menuKeyHint2": "。留空 = 保存时根据标题自动生成，之后保持不变。",
   "menuPanel.bundlingHint": "适用于所有区域。除这些类型外的所有消息都会合并为一条。留空 = 默认的 \"warn,error\" 保持即时发送，其余合并。",
   "menuPanel.boolHint1": "全局适用于所有 ",
   "menuPanel.boolHint2": " 占位符。布尔值（true/false）会自动显示此文本。",
@@ -168,12 +168,13 @@
   "tab.method": "方法",
   "tab.placeholderBtn": "占位符",
   "tab.pickObject": "选择对象",
-  "autoMenu.optionsListLabel": "选项列表",
-  "menuPanel.optionsListHint": "JSON 列表(如 [\"Normal\",\"Extra\"])的每个条目对应一个按钮,列表增加时按钮自动增加。点击后将该条目写入目标数据点。",
+  "menuPanel.optionsListHint": "以按钮形式打开列表 - 点击后将条目写入目标数据点。",
   "menuPanel.listDatapoint": "列表数据点(JSON)",
   "menuPanel.listDatapointHint": "留空 = 使用目标数据点的 states(common.states)。否则使用包含 JSON 数组 [\"Normal\",\"Extra\"] 或对象 {\"0\":\"Normal\"} 的数据点。",
   "menuPanel.writeMode": "写入",
   "menuPanel.writeModeText": "按钮文本",
   "menuPanel.writeModeIndex": "索引(位置 / 键)",
-  "menuPanel.optionsTarget": "目标数据点"
+  "menuPanel.optionsTarget": "目标数据点",
+  "nodeType.choice": "选择",
+  "menuPanel.advanced": "高级"
 }

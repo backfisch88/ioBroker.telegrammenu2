@@ -42,7 +42,7 @@
   "menuPanel.dateFormatTime": "Formato (com hora)",
   "menuPanel.dateTranslate": "Formatar automaticamente os marcadores de data",
   "menuPanel.menuKeyHint1": "Nome técnico (para nextMenu/parent). A entrada principal deve ser exatamente ",
-  "menuPanel.menuKeyHint2": ". Vazio = usa o ID interno (não recomendado).",
+  "menuPanel.menuKeyHint2": ". Vazio = criado automaticamente a partir do título ao guardar e mantido depois.",
   "menuPanel.bundlingHint": "Vale para todas as áreas. Tudo EXCETO estes tipos é agrupado numa mensagem. Vazio = padrão \"warn,error\" fica imediato, o resto é agrupado.",
   "menuPanel.boolHint1": "Vale globalmente para todos os ",
   "menuPanel.boolHint2": "-marcadores. Valores booleanos (true/false) mostram este texto automaticamente.",
@@ -168,12 +168,13 @@
   "tab.method": "Método",
   "tab.placeholderBtn": "Marcador",
   "tab.pickObject": "Selecionar objeto",
-  "autoMenu.optionsListLabel": "Lista de opções",
-  "menuPanel.optionsListHint": "Um botão por entrada de uma lista JSON (ex. [\"Normal\",\"Extra\"]) - a lista cresce automaticamente. Um toque grava a entrada no datapoint de destino.",
+  "menuPanel.optionsListHint": "Abre uma lista como botões - um toque grava a entrada no datapoint de destino.",
   "menuPanel.listDatapoint": "Datapoint da lista (JSON)",
   "menuPanel.listDatapointHint": "Vazio = usar os states do datapoint de destino (common.states). Caso contrário, um datapoint com array JSON [\"Normal\",\"Extra\"] ou objeto {\"0\":\"Normal\"}.",
   "menuPanel.writeMode": "Gravar",
   "menuPanel.writeModeText": "Texto do botão",
   "menuPanel.writeModeIndex": "Índice (posição / chave)",
-  "menuPanel.optionsTarget": "Datapoint de destino"
+  "menuPanel.optionsTarget": "Datapoint de destino",
+  "nodeType.choice": "Escolha",
+  "menuPanel.advanced": "Avançado"
 }

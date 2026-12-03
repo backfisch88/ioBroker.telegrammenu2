@@ -19,7 +19,7 @@ import { EditorContext } from './editorContext';
 import { t } from './i18n';
 import { NodePanel } from './NodePanel';
 import { NODE_TYPES, nodeTypes } from './nodes';
-import { buildRegistry } from './registryExport';
+import { buildRegistry, withMenuKeys } from './registryExport';
 import { areaToFields, buildGraph, type EditorEdge, type EditorNode, type NodeData } from './registryGraph';
 import { saveToAdapter } from './saveToAdapter';
 
@@ -57,7 +57,7 @@ function copyOf(node: EditorNode, id: string): EditorNode {
         ...node,
         id,
         position: { x: node.position.x + 40, y: node.position.y + 60 },
-        data: { ...node.data, menuKey: node.data.menuKey ? `${node.data.menuKey}_kopie` : undefined },
+        data: { ...node.data, menuKey: undefined },
     };
 }
 
@@ -158,7 +158,12 @@ export default function Editor(props: {
     const save = async (): Promise<void> => {
         setStatus({ kind: 'saving', text: t('tab.saving') });
         try {
-            const result = await saveToAdapter(api, nodes, edges, savedKeys);
+            // menus without a key get one from their title now and keep it from here on
+            const keyed = withMenuKeys(nodes);
+            if (keyed !== nodes) {
+                setNodes(keyed);
+            }
+            const result = await saveToAdapter(api, keyed, edges, savedKeys);
             if (!result.ok) {
                 setStatus({ kind: 'error', text: result.error });
                 return;
@@ -297,7 +302,7 @@ export default function Editor(props: {
         setPanelOpen(true);
     };
 
-    const registryJson = (): string => JSON.stringify(buildRegistry(nodes, edges), null, 2);
+    const registryJson = (): string => JSON.stringify(buildRegistry(withMenuKeys(nodes), edges), null, 2);
 
     const downloadRegistry = (): void => {
         const blob = new Blob([registryJson()], { type: 'application/json' });

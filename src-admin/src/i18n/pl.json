@@ -42,7 +42,7 @@
   "menuPanel.dateFormatTime": "Format (z godziną)",
   "menuPanel.dateTranslate": "Automatycznie formatuj symbole zastępcze daty",
   "menuPanel.menuKeyHint1": "Nazwa techniczna (dla nextMenu/parent). Wpis główny musi nazywać się dokładnie ",
-  "menuPanel.menuKeyHint2": ". Puste = używane jest wewnętrzne ID (niezalecane).",
+  "menuPanel.menuKeyHint2": ". Puste = tworzony automatycznie z tytułu przy zapisie i potem niezmienny.",
   "menuPanel.bundlingHint": "Dotyczy wszystkich obszarów. Wszystko OPRÓCZ tych typów jest grupowane w jedną wiadomość. Puste = domyślne \"warn,error\" pozostają natychmiastowe, reszta grupowana.",
   "menuPanel.boolHint1": "Dotyczy globalnie wszystkich ",
   "menuPanel.boolHint2": "-symboli zastępczych. Wartości logiczne (true/false) automatycznie pokazują ten tekst.",
@@ -168,12 +168,13 @@
   "tab.method": "Metoda",
   "tab.placeholderBtn": "Symbol zastępczy",
   "tab.pickObject": "Wybierz obiekt",
-  "autoMenu.optionsListLabel": "Lista opcji",
-  "menuPanel.optionsListHint": "Jeden przycisk na pozycję listy JSON (np. [\"Normal\",\"Extra\"]) - lista rośnie automatycznie. Dotknięcie zapisuje pozycję w docelowym datapoincie.",
+  "menuPanel.optionsListHint": "Otwiera listę jako przyciski - dotknięcie zapisuje pozycję w docelowym datapoincie.",
   "menuPanel.listDatapoint": "Datapoint listy (JSON)",
   "menuPanel.listDatapointHint": "Puste = użyj states docelowego datapointu (common.states). W przeciwnym razie datapoint z tablicą JSON [\"Normal\",\"Extra\"] lub obiektem {\"0\":\"Normal\"}.",
   "menuPanel.writeMode": "Zapisz",
   "menuPanel.writeModeText": "Tekst przycisku",
   "menuPanel.writeModeIndex": "Indeks (pozycja / klucz)",
-  "menuPanel.optionsTarget": "Docelowy datapoint"
+  "menuPanel.optionsTarget": "Docelowy datapoint",
+  "nodeType.choice": "Wybór",
+  "menuPanel.advanced": "Zaawansowane"
 }

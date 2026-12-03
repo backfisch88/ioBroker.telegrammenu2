@@ -1,5 +1,5 @@
 import { Handle, type NodeProps, Position } from '@xyflow/react';
-import { CornerUpLeft, Hash, LayoutGrid, Sparkles, Terminal, ToggleLeft, Type } from 'lucide-react';
+import { CornerUpLeft, Hash, LayoutGrid, ListChecks, Sparkles, Terminal, ToggleLeft, Type } from 'lucide-react';
 import React from 'react';
 
 import { t } from './i18n';
@@ -37,6 +37,13 @@ export const NODE_TYPES: Record<
         },
         accent: 'var(--t-number)',
         icon: Type,
+    },
+    choice: {
+        get label(): string {
+            return t('nodeType.choice');
+        },
+        accent: 'var(--t-number)',
+        icon: ListChecks,
     },
     nav: {
         get label(): string {

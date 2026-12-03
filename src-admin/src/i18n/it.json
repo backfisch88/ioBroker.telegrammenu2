@@ -42,7 +42,7 @@
   "menuPanel.dateFormatTime": "Formato (con orario)",
   "menuPanel.dateTranslate": "Formatta automaticamente i segnaposto data",
   "menuPanel.menuKeyHint1": "Nome tecnico (per nextMenu/parent). La voce principale deve chiamarsi esattamente ",
-  "menuPanel.menuKeyHint2": ". Vuoto = viene usato l'ID interno (sconsigliato).",
+  "menuPanel.menuKeyHint2": ". Vuoto = creato automaticamente dal titolo al salvataggio e poi mantenuto.",
   "menuPanel.bundlingHint": "Vale per tutte le aree. Tutto TRANNE questi tipi viene raggruppato in un messaggio. Vuoto = predefiniti \"warn,error\" restano immediati, il resto viene raggruppato.",
   "menuPanel.boolHint1": "Vale globalmente per tutti i ",
   "menuPanel.boolHint2": "-segnaposto. I valori booleani (true/false) mostrano automaticamente questo testo.",
@@ -168,12 +168,13 @@
   "tab.method": "Metodo",
   "tab.placeholderBtn": "Segnaposto",
   "tab.pickObject": "Seleziona oggetto",
-  "autoMenu.optionsListLabel": "Elenco opzioni",
-  "menuPanel.optionsListHint": "Un pulsante per ogni voce di un elenco JSON (es. [\"Normal\",\"Extra\"]) - l'elenco cresce automaticamente. Un tocco scrive la voce nel datapoint di destinazione.",
+  "menuPanel.optionsListHint": "Apre un elenco come pulsanti - un tocco scrive la voce nel datapoint di destinazione.",
   "menuPanel.listDatapoint": "Datapoint dell'elenco (JSON)",
   "menuPanel.listDatapointHint": "Vuoto = usare gli states del datapoint di destinazione (common.states). Altrimenti un datapoint con array JSON [\"Normal\",\"Extra\"] o oggetto {\"0\":\"Normal\"}.",
   "menuPanel.writeMode": "Scrivere",
   "menuPanel.writeModeText": "Testo del pulsante",
   "menuPanel.writeModeIndex": "Indice (posizione / chiave)",
-  "menuPanel.optionsTarget": "Datapoint di destinazione"
+  "menuPanel.optionsTarget": "Datapoint di destinazione",
+  "nodeType.choice": "Scelta",
+  "menuPanel.advanced": "Avanzate"
 }

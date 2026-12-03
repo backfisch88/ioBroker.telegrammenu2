@@ -42,7 +42,7 @@
   "menuPanel.dateFormatTime": "Format (mit Uhrzeit)",
   "menuPanel.dateTranslate": "Datums-Platzhalter automatisch formatieren",
   "menuPanel.menuKeyHint1": "Technischer Name (für nextMenu/parent). Haupteinstieg muss genau ",
-  "menuPanel.menuKeyHint2": " heißen. Leer = interne ID (nicht empfohlen).",
+  "menuPanel.menuKeyHint2": " heißen. Leer = wird beim Speichern automatisch aus dem Titel erzeugt und bleibt danach fest.",
   "menuPanel.bundlingHint": "Gilt für alle Bereiche. Alles AUSSER diesen Typen wird gesammelt und zusammengefasst. Leer = Standard \"warn,error\" bleibt einzeln, Rest wird gebündelt.",
   "menuPanel.boolHint1": "Gilt global für alle ",
   "menuPanel.boolHint2": "-Platzhalter. Boolesche Werte (true/false) zeigen automatisch diesen Text.",
@@ -168,12 +168,13 @@
   "tab.method": "Methode",
   "tab.placeholderBtn": "Platzhalter",
   "tab.pickObject": "Datenpunkt wählen",
-  "autoMenu.optionsListLabel": "Optionsliste",
-  "menuPanel.optionsListHint": "Ein Knopf pro Eintrag einer JSON-Liste (z. B. [\"Normal\",\"Extra\"]) - die Liste wächst automatisch mit. Ein Tipp schreibt den Eintrag in den Ziel-Datenpunkt.",
+  "menuPanel.optionsListHint": "Öffnet eine Liste als Knöpfe - ein Tipp schreibt den Eintrag in den Ziel-Datenpunkt.",
   "menuPanel.listDatapoint": "Listen-Datenpunkt (JSON)",
   "menuPanel.listDatapointHint": "Leer = die States des Ziel-Datenpunkts (common.states) benutzen. Sonst ein Datenpunkt mit JSON-Array wie [\"Normal\",\"Extra\"] oder Objekt wie {\"0\":\"Normal\"}.",
   "menuPanel.writeMode": "Schreiben",
   "menuPanel.writeModeText": "Text des Knopfs",
   "menuPanel.writeModeIndex": "Index (Position / Schlüssel)",
-  "menuPanel.optionsTarget": "Ziel-Datenpunkt"
+  "menuPanel.optionsTarget": "Ziel-Datenpunkt",
+  "nodeType.choice": "Auswahl",
+  "menuPanel.advanced": "Erweitert"
 }

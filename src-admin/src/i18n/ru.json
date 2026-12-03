@@ -42,7 +42,7 @@
   "menuPanel.dateFormatTime": "Формат (с временем)",
   "menuPanel.dateTranslate": "Автоматически форматировать плейсхолдеры даты",
   "menuPanel.menuKeyHint1": "Техническое имя (для nextMenu/parent). Главное меню должно называться ровно ",
-  "menuPanel.menuKeyHint2": ". Пусто = используется внутренний ID (не рекомендуется).",
+  "menuPanel.menuKeyHint2": ". Пусто = создаётся автоматически из названия при сохранении и дальше не меняется.",
   "menuPanel.bundlingHint": "Действует для всех областей. Всё КРОМЕ этих типов группируется в одно сообщение. Пусто = стандартные \"warn,error\" остаются немедленными, остальное группируется.",
   "menuPanel.boolHint1": "Действует глобально для всех ",
   "menuPanel.boolHint2": "-плейсхолдеров. Булевы значения (true/false) автоматически показывают этот текст.",
@@ -168,12 +168,13 @@
   "tab.method": "Метод",
   "tab.placeholderBtn": "Плейсхолдер",
   "tab.pickObject": "Выбрать объект",
-  "autoMenu.optionsListLabel": "Список вариантов",
-  "menuPanel.optionsListHint": "Одна кнопка на каждый элемент JSON-списка (например [\"Normal\",\"Extra\"]) - список расширяется автоматически. Нажатие записывает элемент в целевой датапоинт.",
+  "menuPanel.optionsListHint": "Открывает список в виде кнопок - нажатие записывает элемент в целевой датапоинт.",
   "menuPanel.listDatapoint": "Датапоинт списка (JSON)",
   "menuPanel.listDatapointHint": "Пусто = использовать states целевого датапоинта (common.states). Иначе датапоинт с JSON-массивом [\"Normal\",\"Extra\"] или объектом {\"0\":\"Normal\"}.",
   "menuPanel.writeMode": "Записывать",
   "menuPanel.writeModeText": "Текст кнопки",
   "menuPanel.writeModeIndex": "Индекс (позиция / ключ)",
-  "menuPanel.optionsTarget": "Целевой датапоинт"
+  "menuPanel.optionsTarget": "Целевой датапоинт",
+  "nodeType.choice": "Выбор",
+  "menuPanel.advanced": "Дополнительно"
 }

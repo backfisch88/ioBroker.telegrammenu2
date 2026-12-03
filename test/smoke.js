@@ -520,76 +520,88 @@ async function run() {
         throw new Error('TG:VALSET: currentMenu wurde nicht auf das Elternmenü ("main") gesetzt!');
     }
 
-    // --- optionsList: Knöpfe aus JSON-Liste bzw. common.states, schreibt Text oder Index ---
+    // --- Auswahl-Knopf: Liste aus JSON-Datenpunkt bzw. common.states, schreibt Text oder Index ---
     store.set('fobj:0_userdata.0.TestProgram', {
         type: 'state',
         common: { type: 'string', states: { auto: 'auto', Normal: 'Normal', Extra: 'Extra' } },
     });
+    store.set('fobj:0_userdata.0.TestProgramNum', { type: 'state', common: { type: 'number' } });
     await fakeAdapter.setForeignStateAsync('0_userdata.0.TestProgram', { val: 'Normal', ack: true });
     await fakeAdapter.setForeignStateAsync('0_userdata.0.TestProgramList', { val: '["Normal","Extra"]', ack: true });
-    const optRows = await buildAutoRows(
-        fakeAdapter,
-        { source: 'optionsList', datapoint: '0_userdata.0.TestProgram', listDatapoint: '0_userdata.0.TestProgramList' },
-        '123456',
-        'test_opt_menu',
-    );
-    const optTexts = optRows.flat().map(b => b.text);
-    console.log('--- optionsList (JSON-Datenpunkt) ---', optTexts);
-    if (optTexts.length !== 2 || optTexts[0] !== '✅ Normal' || optTexts[1] !== 'Extra') {
-        throw new Error('optionsList: erwartet ["✅ Normal","Extra"] aus dem JSON-Datenpunkt!');
+    await setMenu(fakeAdapter, 'test_choice_menu', {
+        title: 'Choice',
+        parent: 'main',
+        rows: [
+            [
+                {
+                    text: 'Programm',
+                    cmd: '',
+                    inputType: 'choice',
+                    nodeType: 'choice',
+                    datapoint: '0_userdata.0.TestProgram',
+                    listDatapoint: '0_userdata.0.TestProgramList',
+                },
+                {
+                    text: 'Programm States',
+                    cmd: '',
+                    inputType: 'choice',
+                    nodeType: 'choice',
+                    datapoint: '0_userdata.0.TestProgram',
+                },
+                {
+                    text: 'Programm Index',
+                    cmd: '',
+                    inputType: 'choice',
+                    nodeType: 'choice',
+                    datapoint: '0_userdata.0.TestProgramNum',
+                    listDatapoint: '0_userdata.0.TestProgramList',
+                    writeMode: 'index',
+                },
+            ],
+        ],
+    });
+    await fakeAdapter.setStateAsync('runtime.currentMenu', { val: 'test_choice_menu', ack: true });
+    sentMessages.length = 0;
+    await fakeAdapter.router.handleIncoming('[123456]Programm');
+    const choiceMsg = sentMessages.at(-1);
+    const choiceTexts = (choiceMsg?.payload?.reply_markup?.inline_keyboard || []).flat().map(b => b.text);
+    console.log('--- Auswahl-Knopf (JSON-Datenpunkt) ---', choiceTexts);
+    if (choiceTexts.length !== 2 || choiceTexts[0] !== '✅ Normal' || choiceTexts[1] !== 'Extra') {
+        throw new Error('Auswahl-Knopf: erwartet ["✅ Normal","Extra"] als Inline-Tastatur!');
     }
     // Liste wächst -> automatisch mehr Knöpfe
     await fakeAdapter.setForeignStateAsync('0_userdata.0.TestProgramList', {
         val: '["Normal","Extra","Eco"]',
         ack: true,
     });
-    const optRowsGrown = await buildAutoRows(
-        fakeAdapter,
-        { source: 'optionsList', datapoint: '0_userdata.0.TestProgram', listDatapoint: '0_userdata.0.TestProgramList' },
-        '123456',
-        'test_opt_menu',
-    );
-    if (optRowsGrown.flat().length !== 3) {
-        throw new Error('optionsList: erweiterte Liste hat nicht automatisch einen weiteren Knopf erzeugt!');
+    sentMessages.length = 0;
+    await fakeAdapter.router.handleIncoming('[123456]Programm');
+    if ((sentMessages.at(-1)?.payload?.reply_markup?.inline_keyboard || []).flat().length !== 3) {
+        throw new Error('Auswahl-Knopf: erweiterte Liste hat nicht automatisch einen weiteren Knopf erzeugt!');
     }
     // Ohne Listen-Datenpunkt: common.states des Ziel-Datenpunkts
-    const optRowsStates = await buildAutoRows(
-        fakeAdapter,
-        { source: 'optionsList', datapoint: '0_userdata.0.TestProgram' },
-        '123456',
-        'test_opt_menu',
-    );
-    if (optRowsStates.flat().length !== 3) {
-        throw new Error('optionsList: common.states des Ziel-Datenpunkts wurden nicht als Liste benutzt!');
+    sentMessages.length = 0;
+    await fakeAdapter.router.handleIncoming('[123456]Programm States');
+    if ((sentMessages.at(-1)?.payload?.reply_markup?.inline_keyboard || []).flat().length !== 3) {
+        throw new Error('Auswahl-Knopf: common.states des Ziel-Datenpunkts wurden nicht als Liste benutzt!');
     }
-    await setMenu(fakeAdapter, 'test_opt_menu', {
-        title: 'Programm',
-        source: 'optionsList',
-        datapoint: '0_userdata.0.TestProgram',
-        listDatapoint: '0_userdata.0.TestProgramList',
-        parent: 'main',
-    });
-    await fakeAdapter.router.dispatchCommand('TG:OPTSET:test_opt_menu|1', '', '123456', '123456');
+    // Tipp auf "Extra" (Position 1): schreibt den Text mit ack:false
+    sentMessages.length = 0;
+    await fakeAdapter.router.handleIncoming('[123456]TG:OPTSET:test_choice_menu|0.0|1');
     const optState = await fakeAdapter.getForeignStateAsync('0_userdata.0.TestProgram');
     if (optState?.val !== 'Extra' || optState?.ack !== false) {
         throw new Error(
-            `optionsList: Text "Extra" nicht (mit ack:false) geschrieben! Ist: ${JSON.stringify(optState)}`,
+            `Auswahl-Knopf: Text "Extra" nicht (mit ack:false) geschrieben! Ist: ${JSON.stringify(optState)}`,
         );
     }
-    // Index-Modus bei Zahl-Datenpunkt
-    store.set('fobj:0_userdata.0.TestProgramNum', { type: 'state', common: { type: 'number' } });
-    await setMenu(fakeAdapter, 'test_opt_menu_idx', {
-        title: 'Programm',
-        source: 'optionsList',
-        datapoint: '0_userdata.0.TestProgramNum',
-        listDatapoint: '0_userdata.0.TestProgramList',
-        writeMode: 'index',
-        parent: 'main',
-    });
-    await fakeAdapter.router.dispatchCommand('TG:OPTSET:test_opt_menu_idx|2', '', '123456', '123456');
+    if (sentMessages.at(-1)?.payload?.text !== '✅ Extra set.') {
+        throw new Error(`Auswahl-Knopf: Bestätigungstext stimmt nicht: ${sentMessages.at(-1)?.payload?.text}`);
+    }
+    // Index-Modus bei Zahl-Datenpunkt: Position 2 -> Zahl 2
+    await fakeAdapter.router.handleIncoming('[123456]TG:OPTSET:test_choice_menu|0.2|2');
     const optNum = await fakeAdapter.getForeignStateAsync('0_userdata.0.TestProgramNum');
     if (optNum?.val !== 2) {
-        throw new Error(`optionsList: Index-Modus hat 2 (Zahl) erwartet, ist: ${JSON.stringify(optNum)}`);
+        throw new Error(`Auswahl-Knopf: Index-Modus hat 2 (Zahl) erwartet, ist: ${JSON.stringify(optNum)}`);
     }
 
     // Frei wählbarer Bestätigungstext mit {value}/{unit}-Platzhaltern

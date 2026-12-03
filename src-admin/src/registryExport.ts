@@ -34,6 +34,45 @@ function globalSettings(data: NodeData): Record<string, unknown> {
     };
 }
 
+/** A technical key (ASCII, lower case) from a menu title */
+function slugOf(title: string): string {
+    const slug = title
+        .replace(/\u00e4/gi, 'ae')
+        .replace(/\u00f6/gi, 'oe')
+        .replace(/\u00fc/gi, 'ue')
+        .replace(/\u00df/g, 'ss')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 40);
+    return slug || 'menu';
+}
+
+/**
+ * Gives every menu without a key one, made from its title and unique among all menus.
+ * Existing keys are never touched, so a key stays the same when the title is changed later.
+ */
+export function withMenuKeys(nodes: EditorNode[]): EditorNode[] {
+    const taken = new Set(nodes.filter(node => isMenu(node) && node.data.menuKey).map(node => node.data.menuKey));
+    let changed = false;
+    const result = nodes.map(node => {
+        if (!isMenu(node) || node.data.menuKey) {
+            return node;
+        }
+        const base = slugOf(node.data.title || '');
+        let key = base;
+        for (let i = 2; taken.has(key) || key === 'main'; i++) {
+            key = `${base}_${i}`;
+        }
+        taken.add(key);
+        changed = true;
+        return { ...node, data: { ...node.data, menuKey: key } };
+    });
+    return changed ? result : nodes;
+}
+
 /** One button of a menu, made from the node the menu points to */
 function buttonOf(node: EditorNode): Record<string, any> {
     const data = node.data;
@@ -68,7 +107,17 @@ function buttonOf(node: EditorNode): Record<string, any> {
         text: label(data),
         cmd: data.cmd || '',
         perm: data.perm || undefined,
-        inputType: node.type === 'number' ? 'number' : node.type === 'text' ? 'text' : undefined,
+        inputType:
+            node.type === 'number'
+                ? 'number'
+                : node.type === 'text'
+                  ? 'text'
+                  : node.type === 'choice'
+                    ? 'choice'
+                    : undefined,
+        listDatapoint: (node.type === 'choice' && data.listDatapoint) || undefined,
+        writeMode: (node.type === 'choice' && data.writeMode === 'index' && 'index') || undefined,
+        rowLength: node.type === 'choice' ? toNumber(data.rowLength) : undefined,
         nodeType: node.type,
         message: data.message || undefined,
         scriptId: data.scriptId || undefined,
@@ -131,15 +180,6 @@ export function buildRegistry(nodes: EditorNode[], edges: EditorEdge[]): Registr
             registry[key] = {
                 ...menu,
                 source: data.source || 'users',
-                ...(data.source === 'optionsList'
-                    ? {
-                          datapoint: data.datapoint || undefined,
-                          listDatapoint: data.listDatapoint || undefined,
-                          writeMode: data.writeMode === 'index' ? 'index' : undefined,
-                          rowLength: toNumber(data.rowLength),
-                          confirmMessage: data.confirmMessage || undefined,
-                      }
-                    : {}),
                 ...(isRange
                     ? {
                           datapoint: data.datapoint || undefined,

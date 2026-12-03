@@ -109,18 +109,29 @@ export function NodePanel({
             />
             {(node.type === 'menu' || node.type === 'auto') && (
                 <>
-                    <label className="field-label">{t('menuPanel.menuKey')}</label>
-                    <input
-                        value={node.data.menuKey || ''}
-                        onChange={event => onChange('menuKey', event.target.value)}
-                        placeholder={t('menuPanel.menuKeyPlaceholder')}
-                        className="field-input mono"
-                    />
-                    <div className="field-hint">
-                        {t('menuPanel.menuKeyHint1')}
-                        <code>main</code>
-                        {t('menuPanel.menuKeyHint2')}
-                    </div>
+                    <details key={node.id}>
+                        <summary
+                            className="field-hint"
+                            style={{
+                                cursor: 'pointer',
+                            }}
+                        >
+                            {t('menuPanel.advanced')}
+                            {node.data.menuKey ? `: ${node.data.menuKey}` : ''}
+                        </summary>
+                        <label className="field-label">{t('menuPanel.menuKey')}</label>
+                        <input
+                            value={node.data.menuKey || ''}
+                            onChange={event => onChange('menuKey', event.target.value)}
+                            placeholder={t('menuPanel.menuKeyPlaceholder')}
+                            className="field-input mono"
+                        />
+                        <div className="field-hint">
+                            {t('menuPanel.menuKeyHint1')}
+                            <code>main</code>
+                            {t('menuPanel.menuKeyHint2')}
+                        </div>
+                    </details>
                     {node.data.menuKey === 'main' && (
                         <div
                             className="rule-block"
@@ -482,56 +493,6 @@ export function NodePanel({
                             <div className="field-hint">{t('menuPanel.confirmValueHint')}</div>
                         </>
                     )}
-                    {node.data.source === 'optionsList' && (
-                        <>
-                            <label className="field-label">{t('menuPanel.listDatapoint')}</label>
-                            <ObjectIdInput
-                                value={node.data.listDatapoint || ''}
-                                onChange={value => onChange('listDatapoint', value)}
-                                placeholder="0_userdata.0.example_list"
-                            />
-                            <div className="field-hint">{t('menuPanel.listDatapointHint')}</div>
-                            <label className="field-label">{t('menuPanel.optionsTarget')}</label>
-                            <ObjectIdInput
-                                value={node.data.datapoint || ''}
-                                onChange={value => onChange('datapoint', value)}
-                                placeholder="0_userdata.0.example_state"
-                            />
-                            <label className="field-label">{t('menuPanel.writeMode')}</label>
-                            <select
-                                value={node.data.writeMode || 'text'}
-                                onChange={event => onChange('writeMode', event.target.value)}
-                                className="field-input"
-                            >
-                                <option value="text">{t('menuPanel.writeModeText')}</option>
-                                <option value="index">{t('menuPanel.writeModeIndex')}</option>
-                            </select>
-                            <label className="field-label">{t('menuPanel.buttonsPerRow')}</label>
-                            <input
-                                type="number"
-                                value={node.data.rowLength ?? ''}
-                                onChange={event => onChange('rowLength', event.target.value)}
-                                placeholder="2"
-                                className="field-input mono"
-                            />
-                            <label
-                                className="field-label"
-                                style={{
-                                    marginTop: 12,
-                                }}
-                            >
-                                {t('menuPanel.confirmAfterValue')}
-                            </label>
-                            <textarea
-                                value={node.data.confirmMessage || ''}
-                                onChange={event => onChange('confirmMessage', event.target.value)}
-                                placeholder={t('menuPanel.confirmMessagePlaceholder')}
-                                className="field-input"
-                                rows={2}
-                            />
-                            <div className="field-hint">{t('menuPanel.confirmValueHint')}</div>
-                        </>
-                    )}
                     <div
                         style={{
                             borderTop: '1px solid var(--line-strong)',
@@ -630,6 +591,56 @@ export function NodePanel({
                     )}
                     {node.type !== 'menu' && (
                         <>
+                            {node.type === 'choice' && (
+                                <>
+                                    <div className="field-hint">{t('menuPanel.optionsListHint')}</div>
+                                    <label className="field-label">{t('menuPanel.listDatapoint')}</label>
+                                    <ObjectIdInput
+                                        value={node.data.listDatapoint || ''}
+                                        onChange={value => onChange('listDatapoint', value)}
+                                        placeholder="0_userdata.0.example_list"
+                                    />
+                                    <div className="field-hint">{t('menuPanel.listDatapointHint')}</div>
+                                    <label className="field-label">{t('menuPanel.optionsTarget')}</label>
+                                    <ObjectIdInput
+                                        value={node.data.datapoint || ''}
+                                        onChange={value => onChange('datapoint', value)}
+                                        placeholder="0_userdata.0.example_state"
+                                    />
+                                    <label className="field-label">{t('menuPanel.writeMode')}</label>
+                                    <select
+                                        value={node.data.writeMode || 'text'}
+                                        onChange={event => onChange('writeMode', event.target.value)}
+                                        className="field-input"
+                                    >
+                                        <option value="text">{t('menuPanel.writeModeText')}</option>
+                                        <option value="index">{t('menuPanel.writeModeIndex')}</option>
+                                    </select>
+                                    <label className="field-label">{t('menuPanel.buttonsPerRow')}</label>
+                                    <input
+                                        type="number"
+                                        value={node.data.rowLength ?? ''}
+                                        onChange={event => onChange('rowLength', event.target.value)}
+                                        placeholder="2"
+                                        className="field-input mono"
+                                    />
+                                    <label className="field-label">{t('menuPanel.questionBeforeInput')}</label>
+                                    <input
+                                        value={node.data.prompt || ''}
+                                        onChange={event => onChange('prompt', event.target.value)}
+                                        className="field-input mono"
+                                    />
+                                    <label className="field-label">{t('menuPanel.confirmAfterValue')}</label>
+                                    <textarea
+                                        value={node.data.message || ''}
+                                        onChange={event => onChange('message', event.target.value)}
+                                        placeholder={t('menuPanel.confirmMessagePlaceholder')}
+                                        className="field-input"
+                                        rows={2}
+                                    />
+                                    <div className="field-hint">{t('menuPanel.confirmValueHint')}</div>
+                                </>
+                            )}
                             {(node.type === 'command' || node.type === 'toggle') && (
                                 <>
                                     <label className="field-label">{t('menuPanel.imageInsteadOfText')}</label>
@@ -724,6 +735,8 @@ export function NodePanel({
                                     </div>
                                 </>
                             )}
+                            {node.type !== 'choice' && (
+                                <>
                             <label className="field-label">Command</label>
                             <input
                                 value={node.data.cmd || ''}
@@ -750,6 +763,8 @@ export function NodePanel({
                                 </code>
                                 {t('menuPanel.scriptHint4')}
                             </div>
+                                </>
+                            )}
                             {node.type === 'command' && (
                                 <div
                                     style={{
