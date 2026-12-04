@@ -1,70 +1,69 @@
 {
-  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js": {
-    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js",
-    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js",
+  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js": {
+    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js",
+    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js",
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js"
+      "_rolldown-runtime-DUjHZjTj.js"
     ]
   },
-  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CU0X-K-g.js": {
-    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CU0X-K-g.js",
-    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js",
+  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CgCKYjz9.js": {
+    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CgCKYjz9.js",
+    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js",
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js"
+      "_rolldown-runtime-DUjHZjTj.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js"
     ]
   },
-  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js": {
-    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js",
-    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js",
+  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js": {
+    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js",
+    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js",
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js",
-      "_vite-preload-helper-D97eqSzU.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CU0X-K-g.js"
+      "_rolldown-runtime-DUjHZjTj.js",
+      "_vite-preload-helper-nldAWQd6.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CgCKYjz9.js"
     ],
     "dynamicImports": [
-      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js",
+      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js",
       "node_modules/@sentry/browser/build/npm/esm/prod/index.js",
       "node_modules/@iobroker/gui-components/build/Components/IconLibrary/iconLibraryData.js"
     ]
   },
-  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare__shared-fhob1EAU.js": {
-    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare__shared-fhob1EAU.js",
-    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare__shared",
+  "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare__shared-C6_zMchA.js": {
+    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare__shared-C6_zMchA.js",
+    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare__shared",
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js",
-      "_vite-preload-helper-D97eqSzU.js"
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js",
+      "_vite-preload-helper-nldAWQd6.js"
     ],
     "dynamicImports": [
-      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js"
+      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js"
     ]
   },
-  "_dist-DKNMF4jN.js": {
-    "file": "assets/dist-DKNMF4jN.js",
+  "_dist-Cnxr-ruU.js": {
+    "file": "assets/dist-Cnxr-ruU.js",
     "name": "dist",
     "imports": [
-      "_utils-BYsz0Nk6.js"
+      "_utils-DmVoYT7i.js"
     ]
   },
-  "_helpers-Cms4pf5K.js": {
-    "file": "assets/helpers-Cms4pf5K.js",
+  "_helpers-CNHzo155.js": {
+    "file": "assets/helpers-CNHzo155.js",
     "name": "helpers",
     "imports": [
-      "_utils-BYsz0Nk6.js"
+      "_utils-DmVoYT7i.js"
     ]
   },
-  "_rolldown-runtime-BCiCTKAo.js": {
-    "file": "assets/rolldown-runtime-BCiCTKAo.js",
+  "_rolldown-runtime-DUjHZjTj.js": {
+    "file": "assets/rolldown-runtime-DUjHZjTj.js",
     "name": "rolldown-runtime"
   },
-  "_utils-BYsz0Nk6.js": {
-    "file": "assets/utils-BYsz0Nk6.js",
+  "_utils-DmVoYT7i.js": {
+    "file": "assets/utils-DmVoYT7i.js",
     "name": "utils"
   },
-  "_vite-preload-helper-D97eqSzU.js": {
-    "file": "assets/vite-preload-helper-D97eqSzU.js",
+  "_vite-preload-helper-nldAWQd6.js": {
+    "file": "assets/vite-preload-helper-nldAWQd6.js",
     "name": "vite-preload-helper"
   },
   "index.html": {
@@ -80,36 +79,36 @@
     "isDynamicEntry": true
   },
   "node_modules/@sentry/browser/build/npm/esm/prod/index.js": {
-    "file": "assets/prod-WlKT4f_o.js",
+    "file": "assets/prod-B0M073qy.js",
     "name": "prod",
     "src": "node_modules/@sentry/browser/build/npm/esm/prod/index.js",
     "isDynamicEntry": true,
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js"
+      "_rolldown-runtime-DUjHZjTj.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js"
     ]
   },
   "node_modules/react-qr-code/lib/index.mjs": {
-    "file": "assets/lib-CjBXUb0a.js",
+    "file": "assets/lib-CBm9HthJ.js",
     "name": "lib",
     "src": "node_modules/react-qr-code/lib/index.mjs",
     "isDynamicEntry": true,
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js"
+      "_rolldown-runtime-DUjHZjTj.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js"
     ]
   },
   "src/Components.tsx": {
-    "file": "assets/Components-B4L5Q5Zu.js",
+    "file": "assets/Components-D6QhPGqo.js",
     "name": "Components",
     "src": "src/Components.tsx",
     "isEntry": true,
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare__shared-fhob1EAU.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js"
+      "_rolldown-runtime-DUjHZjTj.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare__shared-C6_zMchA.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js"
     ]
   },
   "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__ConfigCustomTelegramMenu2Set__customComponents_js": {
@@ -117,9 +116,9 @@
     "name": "remoteEntry",
     "src": "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__ConfigCustomTelegramMenu2Set__customComponents_js",
     "imports": [
-      "_dist-DKNMF4jN.js",
-      "_helpers-Cms4pf5K.js",
-      "_vite-preload-helper-D97eqSzU.js"
+      "_dist-Cnxr-ruU.js",
+      "_helpers-CNHzo155.js",
+      "_vite-preload-helper-nldAWQd6.js"
     ],
     "dynamicImports": [
       "src/Components.tsx",
@@ -127,29 +126,29 @@
     ]
   },
   "virtual:mf-localSharedImportMap:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1": {
-    "file": "assets/_virtual_mf-localSharedImportMap___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1-bpLCtrbL.js",
+    "file": "assets/_virtual_mf-localSharedImportMap___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1-BHlaB9lX.js",
     "name": "_virtual_mf-localSharedImportMap___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1",
     "src": "virtual:mf-localSharedImportMap:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1",
     "isDynamicEntry": true,
     "imports": [
-      "_dist-DKNMF4jN.js",
-      "_vite-preload-helper-D97eqSzU.js"
+      "_dist-Cnxr-ruU.js",
+      "_vite-preload-helper-nldAWQd6.js"
     ],
     "dynamicImports": [
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js",
-      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CU0X-K-g.js",
-      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js"
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js",
+      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CgCKYjz9.js",
+      "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js"
     ]
   },
   "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1__H_A_I__hostAutoInit__H_A_I__.js": {
-    "file": "assets/hostInit-CWG8GxNC.js",
+    "file": "assets/hostInit-BvWfClxG.js",
     "name": "hostInit",
     "src": "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1__H_A_I__hostAutoInit__H_A_I__.js",
     "imports": [
-      "_helpers-Cms4pf5K.js",
-      "_vite-preload-helper-D97eqSzU.js"
+      "_helpers-CNHzo155.js",
+      "_vite-preload-helper-nldAWQd6.js"
     ],
     "dynamicImports": [
       "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__ConfigCustomTelegramMenu2Set__customComponents_js",
@@ -157,43 +156,39 @@
     ]
   },
   "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1__P_S__pendingShares__P_S__.js": {
-    "file": "assets/pendingShares-CGFTn4uq.js",
+    "file": "assets/pendingShares-bNQBAnVK.js",
     "name": "pendingShares",
     "src": "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1__P_S__pendingShares__P_S__.js",
     "imports": [
-      "_vite-preload-helper-D97eqSzU.js"
+      "_vite-preload-helper-nldAWQd6.js"
     ],
     "dynamicImports": [
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_styled__loadShare__.js-CU0X-K-g.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare__shared-fhob1EAU.js",
       "virtual:mf-localSharedImportMap:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__1"
     ]
   },
-  "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__-DCLeUENI.js",
-    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__",
-    "src": "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js",
+  "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js": {
+    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__-C43Kpqbi.js",
+    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__",
+    "src": "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild___mf_0_iobroker_mf_1_json_mf_2_config__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cbmc7HBK.js",
-      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-DBx6rePK.js",
-      "_dist-DKNMF4jN.js",
-      "_vite-preload-helper-D97eqSzU.js"
+      "_rolldown-runtime-DUjHZjTj.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_emotion_mf_1_react__loadShare__.js-Cy39Vm6s.js",
+      "__virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__loadShare___mf_0_iobroker_mf_1_gui_mf_2_components__loadShare__.js-7EmpSSWi.js",
+      "_dist-Cnxr-ruU.js",
+      "_vite-preload-helper-nldAWQd6.js"
     ],
     "dynamicImports": [
       "node_modules/react-qr-code/lib/index.mjs"
     ]
   },
-  "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-BCB-6J99.js",
-    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__",
-    "src": "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__97108192378560__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js",
+  "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js": {
+    "file": "assets/_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-DS5ILwD_.js",
+    "name": "_virtual_mf___mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__",
+    "src": "virtual:mf:__mfe_internal__ConfigCustomTelegramMenu2Set__mf_owner__23981490143527__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
-      "_rolldown-runtime-BCiCTKAo.js"
+      "_rolldown-runtime-DUjHZjTj.js"
     ]
   }
 }
