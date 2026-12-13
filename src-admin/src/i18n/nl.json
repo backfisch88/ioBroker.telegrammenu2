@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Wordt ongewijzigd verstuurd. {{datapoint.id}} wordt vervangen door de huidige waarde.",
   "menuPanel.commandLabel": "Commando",
   "menuPanel.commandPlaceholder": "automatisch",
-  "menuPanel.commandHint": "Optioneel, wordt automatisch uit de titel gemaakt als er een script is ingesteld."
+  "menuPanel.commandHint": "Optioneel, wordt automatisch uit de titel gemaakt als er een script is ingesteld.",
+  "tab.import": "Importeren",
+  "toolbar.importFileMsg": "{n} menu('s) geladen – sla op om toe te passen.",
+  "toolbar.importFileError": "Geen geldig registerbestand."
 }

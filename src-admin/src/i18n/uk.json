@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Надсилається як є. {{datapoint.id}} замінюється поточним значенням.",
   "menuPanel.commandLabel": "Команда",
   "menuPanel.commandPlaceholder": "автоматично",
-  "menuPanel.commandHint": "Необов'язково, створюється автоматично з назви, якщо задано скрипт."
+  "menuPanel.commandHint": "Необов'язково, створюється автоматично з назви, якщо задано скрипт.",
+  "tab.import": "Імпорт",
+  "toolbar.importFileMsg": "Завантажено меню: {n} – збережіть, щоб застосувати.",
+  "toolbar.importFileError": "Недійсний файл реєстру."
 }

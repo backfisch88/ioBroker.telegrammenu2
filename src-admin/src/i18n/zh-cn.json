@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "按原样发送。{{datapoint.id}} 会被替换为当前值。",
   "menuPanel.commandLabel": "命令",
   "menuPanel.commandPlaceholder": "自动",
-  "menuPanel.commandHint": "可选,设置脚本后根据标题自动生成。"
+  "menuPanel.commandHint": "可选,设置脚本后根据标题自动生成。",
+  "tab.import": "导入",
+  "toolbar.importFileMsg": "已加载 {n} 个菜单 – 保存后生效。",
+  "toolbar.importFileError": "无效的注册表文件。"
 }

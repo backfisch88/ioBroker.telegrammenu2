@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Enviado tal como está. {{datapoint.id}} é substituído pelo valor atual.",
   "menuPanel.commandLabel": "Comando",
   "menuPanel.commandPlaceholder": "automático",
-  "menuPanel.commandHint": "Opcional, criado automaticamente a partir do título quando há um script."
+  "menuPanel.commandHint": "Opcional, criado automaticamente a partir do título quando há um script.",
+  "tab.import": "Importar",
+  "toolbar.importFileMsg": "{n} menu(s) carregado(s) – guarde para aplicar.",
+  "toolbar.importFileError": "Ficheiro de registo inválido."
 }

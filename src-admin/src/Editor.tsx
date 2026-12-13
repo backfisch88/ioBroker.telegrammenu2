@@ -9,7 +9,7 @@ import {
     useEdgesState,
     useNodesState,
 } from '@xyflow/react';
-import { CircleCheck, CloudUpload, Download, Plus, Trash2, TriangleAlert, X } from 'lucide-react';
+import { CircleCheck, CloudUpload, Download, Plus, Trash2, TriangleAlert, Upload, X } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { AdminConnection, IobTheme } from '@iobroker/gui-components';
@@ -352,6 +352,30 @@ export default function Editor(props: {
         URL.revokeObjectURL(url);
     };
 
+    const fileInput = useRef<HTMLInputElement | null>(null);
+
+    /** Replaces the graph by the menus of an exported JSON file; saving it to the adapter is a separate step */
+    const importFile = async (file: File): Promise<void> => {
+        try {
+            const registry = JSON.parse(await file.text());
+            if (!registry || typeof registry !== 'object' || Array.isArray(registry)) {
+                throw new Error('no registry');
+            }
+            const graph = buildGraph(registry);
+            if (!graph?.nodes.length) {
+                throw new Error('no menus');
+            }
+            setNodes(graph.nodes);
+            setEdges(graph.edges);
+            setSelectedId(null);
+            setSelectedEdgeId(null);
+            setPanelOpen(false);
+            setStatus({ kind: 'ok', text: t('toolbar.importFileMsg', { n: Object.keys(registry).length }) });
+        } catch {
+            setStatus({ kind: 'error', text: t('toolbar.importFileError') });
+        }
+    };
+
     const busy = status?.kind === 'saving';
     const context = useMemo(
         () => ({
@@ -400,6 +424,27 @@ export default function Editor(props: {
                     >
                         <Trash2 size={13} />
                         {t('tab.resetRegistry')}
+                    </button>
+                    <input
+                        ref={fileInput}
+                        type="file"
+                        accept=".json,application/json"
+                        style={{ display: 'none' }}
+                        onChange={event => {
+                            const file = event.target.files?.[0];
+                            event.target.value = '';
+                            if (file) {
+                                void importFile(file);
+                            }
+                        }}
+                    />
+                    <button
+                        className="export-btn"
+                        onClick={() => fileInput.current?.click()}
+                        disabled={busy}
+                    >
+                        <Upload size={13} />
+                        {t('tab.import')}
                     </button>
                     <button
                         className="export-btn"

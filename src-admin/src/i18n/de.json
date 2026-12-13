@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Wird 1:1 gesendet. {{datenpunkt.id}} wird durch den aktuellen Wert ersetzt.",
   "menuPanel.commandLabel": "Befehl",
   "menuPanel.commandPlaceholder": "automatisch",
-  "menuPanel.commandHint": "Optional, wird bei gesetztem Skript automatisch aus dem Titel erzeugt."
+  "menuPanel.commandHint": "Optional, wird bei gesetztem Skript automatisch aus dem Titel erzeugt.",
+  "tab.import": "Import",
+  "toolbar.importFileMsg": "{n} Menü(s) geladen – zum Übernehmen speichern.",
+  "toolbar.importFileError": "Keine gültige Registry-Datei."
 }

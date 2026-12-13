@@ -116,7 +116,7 @@ Menus are stored as plain JSON objects, one per key, under the adapter's own `re
 3. Add a **Menu** node, wire up some **Toggle**/**Command** buttons under it, hit **"Save to ioBroker"**.
 4. Message your bot with `/start`.
 
-See `registryExample.json` for a worked example (a weather button with a message template, a sub-menu with datapoint-bound controls, and a status-dependent icon) - import it via the editor's "Import JSON" button to try it out.
+See `registryExample.json` for a worked example (a weather button with a message template, a sub-menu with datapoint-bound controls, and a status-dependent icon) - import it via the editor's "Import" button (then save) to try it out.
 
 A sub-menu - reached via the main menu, with a "back"/"main menu" combo button at the end:
 

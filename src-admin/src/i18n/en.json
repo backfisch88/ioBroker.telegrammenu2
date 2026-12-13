@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Sent as-is. {{datapoint.id}} is replaced by the current value.",
   "menuPanel.commandLabel": "Command",
   "menuPanel.commandPlaceholder": "automatic",
-  "menuPanel.commandHint": "Optional, created automatically from the title when a script is set."
+  "menuPanel.commandHint": "Optional, created automatically from the title when a script is set.",
+  "tab.import": "Import",
+  "toolbar.importFileMsg": "Imported {n} menu(s) – press save to apply.",
+  "toolbar.importFileError": "Not a valid registry file."
 }

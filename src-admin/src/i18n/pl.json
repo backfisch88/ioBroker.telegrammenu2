@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Wysyłane bez zmian. {{datapoint.id}} jest zastępowane bieżącą wartością.",
   "menuPanel.commandLabel": "Polecenie",
   "menuPanel.commandPlaceholder": "automatycznie",
-  "menuPanel.commandHint": "Opcjonalne, tworzone automatycznie z tytułu, gdy ustawiono skrypt."
+  "menuPanel.commandHint": "Opcjonalne, tworzone automatycznie z tytułu, gdy ustawiono skrypt.",
+  "tab.import": "Import",
+  "toolbar.importFileMsg": "Wczytano menu: {n} – zapisz, aby zastosować.",
+  "toolbar.importFileError": "Nieprawidłowy plik rejestru."
 }

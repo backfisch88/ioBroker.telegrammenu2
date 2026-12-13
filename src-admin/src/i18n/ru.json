@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Отправляется как есть. {{datapoint.id}} заменяется текущим значением.",
   "menuPanel.commandLabel": "Команда",
   "menuPanel.commandPlaceholder": "автоматически",
-  "menuPanel.commandHint": "Необязательно, создаётся автоматически из названия, если задан скрипт."
+  "menuPanel.commandHint": "Необязательно, создаётся автоматически из названия, если задан скрипт.",
+  "tab.import": "Импорт",
+  "toolbar.importFileMsg": "Загружено меню: {n} – нажмите «Сохранить», чтобы применить.",
+  "toolbar.importFileError": "Недопустимый файл реестра."
 }

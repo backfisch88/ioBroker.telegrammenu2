@@ -165,5 +165,8 @@
   "menuPanel.httpBodyHint": "Inviato così com'è. {{datapoint.id}} viene sostituito dal valore attuale.",
   "menuPanel.commandLabel": "Comando",
   "menuPanel.commandPlaceholder": "automatico",
-  "menuPanel.commandHint": "Facoltativo, creato automaticamente dal titolo quando è impostato uno script."
+  "menuPanel.commandHint": "Facoltativo, creato automaticamente dal titolo quando è impostato uno script.",
+  "tab.import": "Importa",
+  "toolbar.importFileMsg": "{n} menu caricati – salva per applicare.",
+  "toolbar.importFileError": "File di registro non valido."
 }
