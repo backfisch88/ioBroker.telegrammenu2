@@ -1,7 +1,7 @@
 {
     "common": {
         "name": "telegrammenu2",
-        "version": "0.3.2",
+        "version": "0.4.0",
         "messagebox": true,
         "titleLang": {
             "en": "Telegram Menu 2",
@@ -17,6 +17,19 @@
             "zh-cn": "Telegram Menu 2"
         },
         "news": {
+            "0.4.0": {
+                "en": "New: choice button, JSON import, automatic menu keys, simpler editor. Fixed: placeholders with hyphen/umlaut ids",
+                "de": "Neu: Auswahl-Knopf, JSON-Import, automatische Menüschlüssel, schlankerer Editor. Behoben: Platzhalter mit Bindestrich/Umlaut in IDs",
+                "ru": "Новое: кнопка выбора, импорт JSON, автоматические ключи меню, упрощённый редактор. Исправлено: плейсхолдеры с дефисом/умлаутом в ID",
+                "pt": "Novo: botão de escolha, importação JSON, chaves de menu automáticas, editor mais simples. Corrigido: marcadores com hífen/trema nos IDs",
+                "nl": "Nieuw: keuzeknop, JSON-import, automatische menusleutels, eenvoudigere editor. Opgelost: plaatshouders met koppelteken/umlaut in ID's",
+                "fr": "Nouveau : bouton de choix, import JSON, clés de menu automatiques, éditeur simplifié. Corrigé : espaces réservés avec trait d'union/tréma dans les ID",
+                "it": "Novità: pulsante di scelta, import JSON, chiavi menu automatiche, editor più semplice. Corretto: segnaposto con trattino/dieresi negli ID",
+                "es": "Nuevo: botón de selección, importación JSON, claves de menú automáticas, editor más simple. Corregido: marcadores con guion/diéresis en los ID",
+                "pl": "Nowe: przycisk wyboru, import JSON, automatyczne klucze menu, prostszy edytor. Naprawiono: symbole zastępcze z myślnikiem/umlautem w ID",
+                "uk": "Нове: кнопка вибору, імпорт JSON, автоматичні ключі меню, простіший редактор. Виправлено: заповнювачі з дефісом/умляутом в ID",
+                "zh-cn": "新增：选择按钮、JSON 导入、自动菜单键、更简洁的编辑器。修复：ID 含连字符/变音符的占位符"
+            },
             "0.3.2": {
                 "en": "Removed instance field from the editor, updated icon library",
                 "de": "Instanzfeld im Editor entfernt, Icon-Bibliothek aktualisiert",

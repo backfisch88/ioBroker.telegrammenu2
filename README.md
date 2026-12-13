@@ -153,6 +153,11 @@ The editor source is in `src-admin`. `npm run build` builds it into `admin/custo
 
 ## Changelog
 
+### 0.4.0
+- New: choice button, JSON import in the editor, automatic menu keys, option to keep back/main buttons at the bottom
+- Changed: simpler editor (short hints, advanced section, one number range, permission inheritance)
+- Fixed: placeholders with hyphen or umlaut in datapoint ids
+
 ### 0.3.2
 - Removed: instance field in the editor (the adapter is a singleton)
 - Changed: updated icon library (lucide-react 1)
