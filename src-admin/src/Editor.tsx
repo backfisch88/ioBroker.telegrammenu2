@@ -20,8 +20,15 @@ import { EditorContext } from './editorContext';
 import { t } from './i18n';
 import { NodePanel } from './NodePanel';
 import { NODE_TYPES, nodeTypes } from './nodes';
-import { buildRegistry, withButtonCommands, withMenuKeys } from './registryExport';
-import { areaToFields, buildGraph, type EditorEdge, type EditorNode, type NodeData } from './registryGraph';
+import { buildLayout, buildRegistry, withButtonCommands, withMenuKeys } from './registryExport';
+import {
+    areaToFields,
+    buildGraph,
+    buttonLayoutKey,
+    type EditorEdge,
+    type EditorNode,
+    type NodeData,
+} from './registryGraph';
 import { saveToAdapter } from './saveToAdapter';
 
 interface Status {
@@ -337,8 +344,15 @@ export default function Editor(props: {
 
     const knownPerms = [...new Set(['admin', ...nodes.map(node => node.data.perm).filter(Boolean)])].sort();
 
-    const registryJson = (): string =>
-        JSON.stringify(buildRegistry(withButtonCommands(withMenuKeys(nodes)), edges), null, 2);
+    // The positions travel along as "_layout", so an import looks like the export did
+    const registryJson = (): string => {
+        const keyed = withButtonCommands(withMenuKeys(nodes));
+        return JSON.stringify(
+            { ...buildRegistry(keyed, edges), _layout: buildLayout(keyed, edges, buttonLayoutKey) },
+            null,
+            2,
+        );
+    };
 
     const downloadRegistry = (): void => {
         const blob = new Blob([registryJson()], { type: 'application/json' });
@@ -361,7 +375,8 @@ export default function Editor(props: {
             if (!registry || typeof registry !== 'object' || Array.isArray(registry)) {
                 throw new Error('no registry');
             }
-            const graph = buildGraph(registry);
+            const { _layout: layout, ...menus } = registry;
+            const graph = buildGraph(menus, layout && typeof layout === 'object' ? layout : {});
             if (!graph?.nodes.length) {
                 throw new Error('no menus');
             }
@@ -370,7 +385,7 @@ export default function Editor(props: {
             setSelectedId(null);
             setSelectedEdgeId(null);
             setPanelOpen(false);
-            setStatus({ kind: 'ok', text: t('toolbar.importFileMsg', { n: Object.keys(registry).length }) });
+            setStatus({ kind: 'ok', text: t('toolbar.importFileMsg', { n: Object.keys(menus).length }) });
         } catch {
             setStatus({ kind: 'error', text: t('toolbar.importFileError') });
         }
@@ -408,51 +423,52 @@ export default function Editor(props: {
                             </button>
                         ))}
                     </div>
-                    <div style={{ flex: 1 }} />
-                    <button
-                        className="save-btn"
-                        onClick={() => void save()}
-                        disabled={busy}
-                    >
-                        <CloudUpload size={13} />
-                        {t('tab.saveToIoBroker')}
-                    </button>
-                    <button
-                        className="reset-btn"
-                        onClick={() => void resetAll()}
-                        disabled={busy}
-                    >
-                        <Trash2 size={13} />
-                        {t('tab.resetRegistry')}
-                    </button>
-                    <input
-                        ref={fileInput}
-                        type="file"
-                        accept=".json,application/json"
-                        style={{ display: 'none' }}
-                        onChange={event => {
-                            const file = event.target.files?.[0];
-                            event.target.value = '';
-                            if (file) {
-                                void importFile(file);
-                            }
-                        }}
-                    />
-                    <button
-                        className="export-btn"
-                        onClick={() => fileInput.current?.click()}
-                        disabled={busy}
-                    >
-                        <Upload size={13} />
-                        {t('tab.import')}
-                    </button>
-                    <button
-                        className="export-btn"
-                        onClick={() => setExportOpen(true)}
-                    >
-                        <Download size={13} />
-                        {t('tab.export')}
-                    </button>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginLeft: 'auto' }}>
+                        <button
+                            className="save-btn"
+                            onClick={() => void save()}
+                            disabled={busy}
+                        >
+                            <CloudUpload size={13} />
+                            {t('tab.saveToIoBroker')}
+                        </button>
+                        <button
+                            className="reset-btn"
+                            onClick={() => void resetAll()}
+                            disabled={busy}
+                        >
+                            <Trash2 size={13} />
+                            {t('tab.resetRegistry')}
+                        </button>
+                        <input
+                            ref={fileInput}
+                            type="file"
+                            accept=".json,application/json"
+                            style={{ display: 'none' }}
+                            onChange={event => {
+                                const file = event.target.files?.[0];
+                                event.target.value = '';
+                                if (file) {
+                                    void importFile(file);
+                                }
+                            }}
+                        />
+                        <button
+                            className="export-btn"
+                            onClick={() => fileInput.current?.click()}
+                            disabled={busy}
+                        >
+                            <Upload size={13} />
+                            {t('tab.import')}
+                        </button>
+                        <button
+                            className="export-btn"
+                            onClick={() => setExportOpen(true)}
+                        >
+                            <Download size={13} />
+                            {t('tab.export')}
+                        </button>
+                    </div>
                 </div>
                 {status && (
                     <div className={`save-status ${status.kind}`}>
