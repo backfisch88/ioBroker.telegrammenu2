@@ -168,5 +168,6 @@
   "menuPanel.commandHint": "可选,设置脚本后根据标题自动生成。",
   "tab.import": "导入",
   "toolbar.importFileMsg": "已加载 {n} 个菜单 – 保存后生效。",
-  "toolbar.importFileError": "无效的注册表文件。"
+  "toolbar.importFileError": "无效的注册表文件。",
+  "menuPanel.navBottom": "返回/主菜单按钮始终在底部"
 }

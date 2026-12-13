@@ -168,5 +168,6 @@
   "menuPanel.commandHint": "Необов'язково, створюється автоматично з назви, якщо задано скрипт.",
   "tab.import": "Імпорт",
   "toolbar.importFileMsg": "Завантажено меню: {n} – збережіть, щоб застосувати.",
-  "toolbar.importFileError": "Недійсний файл реєстру."
+  "toolbar.importFileError": "Недійсний файл реєстру.",
+  "menuPanel.navBottom": "Кнопки «Назад»/«Головне меню» завжди внизу"
 }

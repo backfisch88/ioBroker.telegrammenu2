@@ -25,6 +25,7 @@ function globalSettings(data: NodeData): Record<string, unknown> {
                       .map((type: string) => type.trim())
                       .filter(Boolean)
                 : undefined,
+        navBottom: isMain ? data.navBottom !== false : undefined,
         boolTranslateEnabled: isMain ? data.boolTranslateEnabled !== false : undefined,
         boolTrueText: (isMain && data.boolTrueText) || undefined,
         boolFalseText: (isMain && data.boolFalseText) || undefined,
@@ -170,6 +171,7 @@ function buttonOf(node: EditorNode): Record<string, any> {
 export function buildRegistry(nodes: EditorNode[], edges: EditorEdge[]): Registry {
     const mainNode = nodes.find(node => isMenu(node) && node.data.menuKey === 'main');
     const buttonsPerRow = mainNode && Number(mainNode.data.buttonsPerRow) > 0 ? Number(mainNode.data.buttonsPerRow) : 2;
+    const navBottom = mainNode ? mainNode.data.navBottom !== false : true;
     const registry: Registry = {};
 
     for (const node of nodes.filter(isMenu)) {
@@ -219,16 +221,28 @@ export function buildRegistry(nodes: EditorNode[], edges: EditorEdge[]): Registr
             continue;
         }
 
-        const buttons = edges
+        const targets = edges
             .filter(edge => edge.source === node.id)
             .map(edge => nodes.find(other => other.id === edge.target))
             .filter((target): target is EditorNode => !!target)
-            .sort((a, b) => a.position.y - b.position.y)
-            .map(buttonOf);
+            .sort((a, b) => a.position.y - b.position.y);
+        // Back / main menu buttons always form the last rows when this is on (default)
+        const ordered = navBottom
+            ? [...targets.filter(target => target.type !== 'nav'), ...targets.filter(target => target.type === 'nav')]
+            : targets;
 
         const rows: Record<string, any>[][] = [];
         let row: Record<string, any>[] = [];
-        for (const button of buttons) {
+        let navStarted = false;
+        for (const target of ordered) {
+            const button = buttonOf(target);
+            if (navBottom && target.type === 'nav' && !navStarted) {
+                navStarted = true;
+                if (row.length) {
+                    rows.push(row);
+                    row = [];
+                }
+            }
             if (button.__pair) {
                 if (row.length) {
                     rows.push(row);

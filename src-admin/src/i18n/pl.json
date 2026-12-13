@@ -168,5 +168,6 @@
   "menuPanel.commandHint": "Opcjonalne, tworzone automatycznie z tytułu, gdy ustawiono skrypt.",
   "tab.import": "Import",
   "toolbar.importFileMsg": "Wczytano menu: {n} – zapisz, aby zastosować.",
-  "toolbar.importFileError": "Nieprawidłowy plik rejestru."
+  "toolbar.importFileError": "Nieprawidłowy plik rejestru.",
+  "menuPanel.navBottom": "Przyciski Wstecz/Menu główne zawsze na dole"
 }

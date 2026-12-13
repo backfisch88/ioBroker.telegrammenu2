@@ -168,5 +168,6 @@
   "menuPanel.commandHint": "Optional, created automatically from the title when a script is set.",
   "tab.import": "Import",
   "toolbar.importFileMsg": "Imported {n} menu(s) – press save to apply.",
-  "toolbar.importFileError": "Not a valid registry file."
+  "toolbar.importFileError": "Not a valid registry file.",
+  "menuPanel.navBottom": "Back / main menu buttons always at the bottom"
 }

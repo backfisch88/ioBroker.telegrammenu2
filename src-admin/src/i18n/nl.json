@@ -168,5 +168,6 @@
   "menuPanel.commandHint": "Optioneel, wordt automatisch uit de titel gemaakt als er een script is ingesteld.",
   "tab.import": "Importeren",
   "toolbar.importFileMsg": "{n} menu('s) geladen – sla op om toe te passen.",
-  "toolbar.importFileError": "Geen geldig registerbestand."
+  "toolbar.importFileError": "Geen geldig registerbestand.",
+  "menuPanel.navBottom": "Terug-/hoofdmenuknoppen altijd onderaan"
 }

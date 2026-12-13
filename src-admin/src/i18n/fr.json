@@ -168,5 +168,6 @@
   "menuPanel.commandHint": "Facultatif, créé automatiquement à partir du titre lorsqu'un script est défini.",
   "tab.import": "Importer",
   "toolbar.importFileMsg": "{n} menu(s) chargé(s) – enregistrez pour appliquer.",
-  "toolbar.importFileError": "Fichier de registre invalide."
+  "toolbar.importFileError": "Fichier de registre invalide.",
+  "menuPanel.navBottom": "Boutons Retour/Menu principal toujours en bas"
 }

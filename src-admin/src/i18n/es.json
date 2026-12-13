@@ -168,5 +168,6 @@
   "menuPanel.commandHint": "Opcional, se crea automáticamente a partir del título cuando hay un script.",
   "tab.import": "Importar",
   "toolbar.importFileMsg": "{n} menú(s) cargado(s) – guarde para aplicar.",
-  "toolbar.importFileError": "Archivo de registro no válido."
+  "toolbar.importFileError": "Archivo de registro no válido.",
+  "menuPanel.navBottom": "Botones Atrás/Menú principal siempre abajo"
 }

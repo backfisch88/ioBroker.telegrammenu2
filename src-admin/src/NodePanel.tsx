@@ -177,6 +177,19 @@ export function NodePanel({
                             >
                                 <input
                                     type="checkbox"
+                                    checked={node.data.navBottom !== false}
+                                    onChange={event => onChange('navBottom', event.target.checked)}
+                                />
+                                {t('menuPanel.navBottom')}
+                            </label>
+                            <label
+                                className="toggle-inline"
+                                style={{
+                                    marginBottom: 10,
+                                }}
+                            >
+                                <input
+                                    type="checkbox"
                                     checked={node.data.groupingEnabled !== false}
                                     onChange={event => onChange('groupingEnabled', event.target.checked)}
                                 />

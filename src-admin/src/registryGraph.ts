@@ -131,6 +131,7 @@ export function buildGraph(
                 scriptId: menu.scriptId || '',
                 cmd: menu.cmd || '',
                 imageDatapoint: menu.imageDatapoint || '',
+                navBottom: menu.navBottom !== false,
                 groupingEnabled: menu.groupingEnabled !== false,
                 groupableExcludeTypesStr: Array.isArray(menu.groupableExcludeTypes)
                     ? menu.groupableExcludeTypes.join(',')
